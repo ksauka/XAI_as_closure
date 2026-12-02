@@ -404,6 +404,59 @@ def _header(session: Study2Session) -> None:
     st.progress((position - 1) / 6, text=f"Candidate {position} of 6")
 
 
+def _close_reference_document(
+    session: Study2Session,
+    *,
+    return_target: str,
+    close_reason: str,
+) -> None:
+    """Close and time the full source document currently replacing the task."""
+    view = st.session_state.get("_study2_document")
+    if view not in {"role", "policy", "cv"}:
+        return
+    visit = st.session_state.get("_study2_document_visit") or {}
+    returned_at = time.perf_counter()
+    clicked_at = visit.get("clicked_at_monotonic")
+    viewed_at = visit.get("viewed_at_monotonic")
+    click_to_return_seconds = (
+        round(returned_at - float(clicked_at), 3)
+        if isinstance(clicked_at, (int, float))
+        else None
+    )
+    dwell_seconds = (
+        round(returned_at - float(viewed_at), 3)
+        if isinstance(viewed_at, (int, float))
+        else None
+    )
+    active_source = st.session_state.get("_study2_active_source") or {}
+    reference = (
+        session.current_reference()
+        if session.state.get("introduction_step") == "complete"
+        else None
+    )
+    _log(
+        "document_closed",
+        reference=reference,
+        component=view,
+        payload={
+            "document_visit_id": visit.get("document_visit_id"),
+            "document": view,
+            "origin": visit.get("origin"),
+            "citation_id": active_source.get("citation"),
+            "citation": active_source.get("citation"),
+            "return_target": return_target,
+            "close_reason": close_reason,
+            "click_to_return_seconds": click_to_return_seconds,
+            "dwell_seconds": dwell_seconds,
+        },
+    )
+    st.session_state["_study2_document"] = None
+    st.session_state["_study2_document_focus"] = None
+    st.session_state["_study2_active_source"] = None
+    st.session_state["_study2_document_opened_at"] = None
+    st.session_state["_study2_document_visit"] = None
+
+
 def _document_view(session: Study2Session) -> bool:
     view = st.session_state.get("_study2_document")
     if not view:
@@ -416,6 +469,29 @@ def _document_view(session: Study2Session) -> bool:
     if not isinstance(visit.get("viewed_at_monotonic"), (int, float)):
         visit["viewed_at_monotonic"] = time.perf_counter()
     st.session_state["_study2_document_visit"] = visit
+    if session.state.get("introduction_step") != "complete":
+        back_label = "Back to study introduction"
+        return_target = "study_introduction"
+    elif session.phase == "unaided":
+        back_label = "Back to candidate"
+        return_target = "candidate"
+    elif session.phase == "forcing":
+        back_label = "Back to requirement check"
+        return_target = "requirement_check"
+    elif session.phase in {"agent", "aided"}:
+        back_label = "Back to AI assessment"
+        return_target = "ai_assessment"
+    else:
+        back_label = "Back to assessment question"
+        return_target = "assessment_question"
+    if st.button(back_label, type="primary", key=f"back_from_{view}"):
+        _close_reference_document(
+            session,
+            return_target=return_target,
+            close_reason="participant_returned",
+        )
+        _sync_github()
+        st.rerun()
     if view in {"role", "policy"}:
         document_type, path = (
             ("Job description", ROLE_PATH)
@@ -444,63 +520,6 @@ def _document_view(session: Study2Session) -> bool:
             timeline=session.cases.timeline,
             focus=str(st.session_state.get("_study2_document_focus") or ""),
         )
-    if session.state.get("introduction_step") != "complete":
-        back_label = "Back to study introduction"
-        return_target = "study_introduction"
-    elif session.phase == "unaided":
-        back_label = "Back to candidate"
-        return_target = "candidate"
-    elif session.phase == "forcing":
-        back_label = "Back to requirement check"
-        return_target = "requirement_check"
-    elif session.phase in {"agent", "aided"}:
-        back_label = "Back to AI assessment"
-        return_target = "ai_assessment"
-    else:
-        back_label = "Back to assessment question"
-        return_target = "assessment_question"
-    if st.button(back_label, type="primary"):
-        reference = (
-            session.current_reference()
-            if session.state.get("introduction_step") == "complete"
-            else None
-        )
-        returned_at = time.perf_counter()
-        clicked_at = visit.get("clicked_at_monotonic")
-        viewed_at = visit.get("viewed_at_monotonic")
-        click_to_return_seconds = (
-            round(returned_at - float(clicked_at), 3)
-            if isinstance(clicked_at, (int, float))
-            else None
-        )
-        dwell_seconds = (
-            round(returned_at - float(viewed_at), 3)
-            if isinstance(viewed_at, (int, float))
-            else None
-        )
-        active_source = st.session_state.get("_study2_active_source") or {}
-        _log(
-            "document_closed",
-            reference=reference,
-            component=view,
-            payload={
-                "document_visit_id": visit.get("document_visit_id"),
-                "document": view,
-                "origin": visit.get("origin"),
-                "citation_id": active_source.get("citation"),
-                "citation": active_source.get("citation"),
-                "return_target": return_target,
-                "click_to_return_seconds": click_to_return_seconds,
-                "dwell_seconds": dwell_seconds,
-            },
-        )
-        st.session_state["_study2_document"] = None
-        st.session_state["_study2_document_focus"] = None
-        st.session_state["_study2_active_source"] = None
-        st.session_state["_study2_document_opened_at"] = None
-        st.session_state["_study2_document_visit"] = None
-        _sync_github()
-        st.rerun()
     return True
 
 
@@ -515,85 +534,33 @@ def _sidebar(session: Study2Session) -> None:
         st.caption(
             "Optional full documents for checking details beyond the recruitment brief."
         )
-        document_active = bool(
-            st.session_state.get("_study2_document")
-            or st.session_state.get("_study2_citation_document")
-        )
-        if document_active:
-            st.caption("Close the open source document before opening another.")
+        current_document = st.session_state.get("_study2_document")
+        if current_document:
+            current_label = {
+                "role": "job description",
+                "policy": "recruitment policy",
+                "cv": "candidate CV",
+            }.get(str(current_document), "source document")
+            st.caption(f"Currently viewing the {current_label}. You can switch directly.")
         if st.button(
             "View full job description",
+            key="sidebar_view_job_description",
             use_container_width=True,
-            disabled=document_active,
         ):
-            visit = {
-                "document_visit_id": uuid4().hex,
-                "document": "role",
-                "origin": "sidebar_reference_documents",
-                "clicked_at_monotonic": time.perf_counter(),
-            }
-            st.session_state["_study2_document"] = "role"
-            st.session_state["_study2_document_focus"] = None
-            st.session_state["_study2_active_source"] = None
-            st.session_state["_study2_document_opened_at"] = visit[
-                "clicked_at_monotonic"
-            ]
-            st.session_state["_study2_document_visit"] = visit
-            _log(
-                "document_opened",
-                reference=active_reference,
-                component="role",
-                payload={
-                    key: value
-                    for key, value in visit.items()
-                    if not key.endswith("_monotonic")
-                },
-            )
-            _sync_github()
-            st.rerun()
+            _open_reference_document("role", "sidebar_reference_documents")
         if st.button(
             "View full recruitment policy",
+            key="sidebar_view_recruitment_policy",
             use_container_width=True,
-            disabled=document_active,
         ):
-            visit = {
-                "document_visit_id": uuid4().hex,
-                "document": "policy",
-                "origin": "sidebar_reference_documents",
-                "clicked_at_monotonic": time.perf_counter(),
-            }
-            st.session_state["_study2_document"] = "policy"
-            st.session_state["_study2_document_focus"] = None
-            st.session_state["_study2_active_source"] = None
-            st.session_state["_study2_document_opened_at"] = visit[
-                "clicked_at_monotonic"
-            ]
-            st.session_state["_study2_document_visit"] = visit
-            _log(
-                "document_opened",
-                reference=active_reference,
-                component="policy",
-                payload={
-                    key: value
-                    for key, value in visit.items()
-                    if not key.endswith("_monotonic")
-                },
-            )
-            _sync_github()
-            st.rerun()
-        if not _demo_mode():
-            st.link_button(
-                "View Study Guide",
-                "?guide=true&view=tour",
-                use_container_width=True,
-            )
+            _open_reference_document("policy", "sidebar_reference_documents")
         if (
             active_reference
             and session.phase != "unaided"
             and st.button(
                 "View candidate CV",
+                key="sidebar_view_candidate_cv",
                 use_container_width=True,
-                disabled=document_active,
             )
         ):
             _open_reference_document("cv", "sidebar_source_documents")
@@ -647,24 +614,9 @@ def _introduction(session: Study2Session) -> None:
             "the recruiter records the screening decision."
         )
     st.info(
-        "For detailed role requirements and recruitment guidelines, recruiters "
-        "are advised to consult the complete documents when needed."
+        "For detailed role requirements and recruitment guidelines, use the "
+        "complete documents in the Source documents panel."
     )
-    role_column, policy_column = st.columns(2)
-    with role_column:
-        if st.button(
-            "View full job description",
-            key="introduction_full_role",
-            use_container_width=True,
-        ):
-            _open_reference_document("role", "introduction_summary")
-    with policy_column:
-        if st.button(
-            "View full recruitment policy",
-            key="introduction_full_policy",
-            use_container_width=True,
-        ):
-            _open_reference_document("policy", "introduction_summary")
 
     if st.button("Begin candidate screening", type="primary", use_container_width=True):
         previous_step = step
@@ -691,6 +643,18 @@ def _open_reference_document(document: str, origin: str) -> None:
         raise Study2WorkflowError("Unknown source document.")
     session = _active_session()
     reference = session.current_reference() if session.state.get("introduction_step") == "complete" else None
+    if st.session_state.get("_study2_citation_document"):
+        _close_citation_document(
+            reference or "",
+            return_target="source_document",
+            close_reason="source_replaced",
+        )
+    if st.session_state.get("_study2_document"):
+        _close_reference_document(
+            session,
+            return_target="another_source_document",
+            close_reason="source_replaced",
+        )
     visit = {
         "document_visit_id": uuid4().hex,
         "document": document,

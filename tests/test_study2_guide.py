@@ -13,19 +13,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Study2GuideTests(unittest.TestCase):
-    def test_sidebar_places_guide_below_recruitment_policy(self) -> None:
+    def test_participant_sidebar_does_not_expose_the_reviewer_guide(self) -> None:
         source = (ROOT / "src" / "xai_as_closure" / "study2_app.py").read_text(
             encoding="utf-8"
         )
-        policy = source.index('"View full recruitment policy"')
-        guide = source.index('"View Study Guide"')
-        candidate = source.index('"View candidate CV"')
-        self.assertLess(policy, guide)
-        self.assertLess(guide, candidate)
-        self.assertIn('"?guide=true&view=tour"', source[guide : guide + 180])
+        self.assertNotIn('"View Study Guide"', source)
+        self.assertNotIn('"?guide=true&view=tour"', source)
 
     def test_guide_matches_the_administered_questionnaire(self) -> None:
-        guide = (ROOT / "study_CHI" / "STUDY2_STUDY_GUIDE.md").read_text(
+        guide = (ROOT / "study_CHI" / "docs" / "study2" / "STUDY2_STUDY_GUIDE.md").read_text(
             encoding="utf-8"
         )
         self.assertNotIn("PPBE_5", guide)
@@ -75,6 +71,14 @@ class Study2GuideTests(unittest.TestCase):
                 self.assertIn("_study2_demo_session", state)
                 self.assertNotIn("_study2_session", state)
                 self.assertNotIn("_study2_logger", state)
+                source_buttons = {
+                    button.label: button
+                    for button in app.sidebar.button
+                }
+                self.assertIn("View full job description", source_buttons)
+                self.assertIn("View full recruitment policy", source_buttons)
+                self.assertFalse(source_buttons["View full job description"].disabled)
+                self.assertFalse(source_buttons["View full recruitment policy"].disabled)
                 self.assertTrue(
                     any(button.label == "Begin candidate screening" for button in app.button)
                 )
@@ -92,6 +96,19 @@ class Study2GuideTests(unittest.TestCase):
                 )
                 self.assertFalse(app.exception)
 
+            click("View full job description")
+            self.assertTrue(
+                any(button.label == "Back to study introduction" for button in app.button)
+            )
+            policy_button = next(
+                button
+                for button in app.sidebar.button
+                if button.label == "View full recruitment policy"
+            )
+            self.assertFalse(policy_button.disabled)
+            policy_button.click().run(timeout=30)
+            self.assertFalse(app.exception)
+            click("Back to study introduction")
             click("Begin candidate screening")
             session = app.session_state.filtered_state["_study2_demo_session"]
             app.radio[0].set_value("Reject candidate")
