@@ -53,14 +53,15 @@ class IdentityRevisionTests(unittest.TestCase):
         self.assertIn('expired', text.lower())
         self.assertNotIn('Section 2.3 resolves the identity', self.cases._policy_clauses['4.1'][1])
 
-    def test_both_studies_share_the_revised_set_and_validation_is_pending(self):
+    def test_both_studies_share_the_revised_set_and_validation_decision_is_recorded(self):
         from xai_as_closure import study1_app, study2_app
         self.assertEqual(study1_app.CaseRepository().case_set_id, 'ai_governance_lead_six_profiles_v8')
         self.assertEqual(study1_app.CaseRepository().path, study2_app.CaseRepository().path)
         self.assertEqual(study1_app.ROLE_PATH, study2_app.ROLE_PATH)
         self.assertEqual(study1_app.POLICY_PATH, study2_app.POLICY_PATH)
         freeze = json.loads((PROJECT_ROOT / 'study_CHI/STUDY2_MATERIAL_FREEZE.json').read_text())
-        self.assertEqual(freeze['validation_status'], 'pending_focused_assessment')
+        self.assertEqual(freeze['validation_status'], 'focused_validation_accepted_by_researcher_decision')
+        self.assertIn('dual-expiry revision', freeze['validation_basis'])
         self.assertFalse(freeze['ready_for_confirmatory_recruitment'])
 
 
