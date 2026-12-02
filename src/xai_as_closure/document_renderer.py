@@ -179,8 +179,8 @@ def _details_html(heading: str, fields: tuple[tuple[str, str], ...]) -> str:
     )
 
 
-def _focus_label(focused: bool) -> str:
-    if not focused:
+def _focus_label(focused: bool, *, highlight: bool = True) -> str:
+    if not focused or not highlight:
         return ""
     return '<span class="research-document__focus-label">Cited passage</span>'
 
@@ -238,6 +238,7 @@ def cv_document_html(
     company: str,
     timeline: RecruitmentTimeline,
     focus: str = "",
+    highlight: bool = True,
 ) -> str:
     """Build a readable, anonymised CV without exposing internal section IDs."""
     details = _details_html(
@@ -269,12 +270,12 @@ def cv_document_html(
                     break
                 focused = focus == f"3.{role_match.group(1)}"
                 classes = "research-document__subsection"
-                if focused:
+                if focused and highlight:
                     classes += " research-document__focus"
                 content.extend(
                     (
                         f'<div class="{classes}"{_focus_attributes(focused)}>',
-                        _focus_label(focused),
+                        _focus_label(focused, highlight=highlight),
                         f"<h2>{_escape(role_section.heading)}</h2>",
                         _paragraphs(role_section.text),
                         "</div>",
@@ -294,12 +295,12 @@ def cv_document_html(
         }.get(section.id, "")
         focused = bool(section_number and focus == section_number)
         classes = "research-document__section"
-        if focused:
+        if focused and highlight:
             classes += " research-document__focus"
         content.extend(
             (
                 f'<section class="{classes}"{_focus_attributes(focused)}>',
-                _focus_label(focused),
+                _focus_label(focused, highlight=highlight),
                 f"<h1>{_escape(section.heading)}</h1>",
                 _section_body(section.id, section.text),
                 "</section>",
@@ -310,7 +311,9 @@ def cv_document_html(
     return details + "".join(content)
 
 
-def _reference_sections(markdown: str, focus: str) -> tuple[str, str, str]:
+def _reference_sections(
+    markdown: str, focus: str, *, highlight: bool = True
+) -> tuple[str, str, str]:
     title = "Reference document"
     subtitle = ""
     body: list[str] = []
@@ -342,12 +345,12 @@ def _reference_sections(markdown: str, focus: str) -> tuple[str, str, str]:
             number, clause_title, clause_text = clause.groups()
             focused = focus == number
             classes = "research-document__subsection"
-            if focused:
+            if focused and highlight:
                 classes += " research-document__focus"
             body.extend(
                 (
                     f'<div class="{classes}"{_focus_attributes(focused)}>',
-                    _focus_label(focused),
+                    _focus_label(focused, highlight=highlight),
                     f"<h2>{_escape(number)} {_escape(clause_title)}</h2>",
                     f"<p>{_inline_markup(clause_text)}</p>",
                     "</div>",
@@ -368,9 +371,12 @@ def reference_document_html(
     company: str,
     timeline: RecruitmentTimeline,
     focus: str = "",
+    highlight: bool = True,
 ) -> str:
     """Build a paper-like job-description or recruitment-policy document."""
-    title, subtitle, body = _reference_sections(markdown, focus)
+    title, subtitle, body = _reference_sections(
+        markdown, focus, highlight=highlight
+    )
     timeline_fields = (
         ("Posted", timeline.posted_label),
         ("Screening window", timeline.screening_window_label),
@@ -425,6 +431,7 @@ def render_cv_document(
     company: str,
     timeline: RecruitmentTimeline,
     focus: str = "",
+    highlight: bool = True,
 ) -> None:
     """Render candidate details followed by a complete CV paper."""
     st.markdown(_DOCUMENT_STYLES, unsafe_allow_html=True)
@@ -435,6 +442,7 @@ def render_cv_document(
             company=company,
             timeline=timeline,
             focus=focus,
+            highlight=highlight,
         ),
         unsafe_allow_html=True,
     )
@@ -449,6 +457,7 @@ def render_reference_document(
     company: str,
     timeline: RecruitmentTimeline,
     focus: str = "",
+    highlight: bool = True,
 ) -> None:
     """Render one complete authored knowledge document as a paper."""
     st.markdown(_DOCUMENT_STYLES, unsafe_allow_html=True)
@@ -460,6 +469,7 @@ def render_reference_document(
             company=company,
             timeline=timeline,
             focus=focus,
+            highlight=highlight,
         ),
         unsafe_allow_html=True,
     )

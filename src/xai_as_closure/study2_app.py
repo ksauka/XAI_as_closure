@@ -381,6 +381,7 @@ def _reset_demo() -> None:
     transient_keys = {
         "_study2_document",
         "_study2_document_focus",
+        "_study2_document_highlight",
         "_study2_active_source",
         "_study2_document_opened_at",
         "_study2_document_visit",
@@ -452,9 +453,27 @@ def _close_reference_document(
     )
     st.session_state["_study2_document"] = None
     st.session_state["_study2_document_focus"] = None
+    st.session_state["_study2_document_highlight"] = None
     st.session_state["_study2_active_source"] = None
     st.session_state["_study2_document_opened_at"] = None
     st.session_state["_study2_document_visit"] = None
+
+
+def _scroll_document_to_focus() -> None:
+    """Bring the forcing document's section into view without styling it."""
+    st.html(
+        """
+        <script>
+        window.requestAnimationFrame(() => {
+            const target = document.getElementById("cited-passage");
+            if (target) {
+                target.scrollIntoView({block: "start", inline: "nearest"});
+            }
+        });
+        </script>
+        """,
+        unsafe_allow_javascript=True,
+    )
 
 
 def _document_view(session: Study2Session) -> bool:
@@ -499,6 +518,9 @@ def _document_view(session: Study2Session) -> bool:
             else ("Recruitment policy", POLICY_PATH)
         )
         focus = str(st.session_state.get("_study2_document_focus") or "")
+        highlight = bool(
+            st.session_state.get("_study2_document_highlight", True)
+        )
         render_reference_document(
             st,
             path,
@@ -507,7 +529,10 @@ def _document_view(session: Study2Session) -> bool:
             company=session.cases.company,
             timeline=session.cases.timeline,
             focus=focus,
+            highlight=highlight,
         )
+        if focus and not highlight:
+            _scroll_document_to_focus()
     elif view == "cv":
         reference = session.current_reference()
         if reference is None:
@@ -663,6 +688,7 @@ def _open_reference_document(document: str, origin: str) -> None:
     }
     st.session_state["_study2_document"] = document
     st.session_state["_study2_document_focus"] = None
+    st.session_state["_study2_document_highlight"] = True
     st.session_state["_study2_active_source"] = None
     st.session_state["_study2_document_opened_at"] = visit["clicked_at_monotonic"]
     st.session_state["_study2_document_visit"] = visit
@@ -1038,6 +1064,7 @@ def _forcing(session: Study2Session, reference: str) -> None:
         }
         st.session_state["_study2_document"] = "role"
         st.session_state["_study2_document_focus"] = "4.1"
+        st.session_state["_study2_document_highlight"] = False
         st.session_state["_study2_active_source"] = None
         st.session_state["_study2_document_opened_at"] = visit["clicked_at_monotonic"]
         st.session_state["_study2_document_visit"] = visit

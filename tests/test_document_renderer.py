@@ -107,6 +107,21 @@ class DocumentRendererTests(unittest.TestCase):
         self.assertIn("research-document__focus", document)
         self.assertIn("Cited passage", document)
 
+    def test_reference_focus_can_scroll_without_highlighting(self) -> None:
+        document = reference_document_html(
+            ROLE_PATH.read_text(encoding="utf-8"),
+            document_type="Job description",
+            role=self.cases.role,
+            company=self.cases.company,
+            timeline=self.cases.timeline,
+            focus="4.1",
+            highlight=False,
+        )
+
+        self.assertIn('id="cited-passage"', document)
+        self.assertNotIn("research-document__focus", document)
+        self.assertNotIn("Cited passage", document)
+
     def test_cv_membership_focus_uses_neutral_locator_six(self) -> None:
         document = cv_document_html(
             self.cases.participant_case("C-06"),
