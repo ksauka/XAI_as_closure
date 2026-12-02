@@ -105,8 +105,14 @@ class Study2GuideTests(unittest.TestCase):
                 for button in app.sidebar.button
                 if button.label == "View full recruitment policy"
             )
-            self.assertFalse(policy_button.disabled)
-            policy_button.click().run(timeout=30)
+            # Phase-1 behaviour: one source document at a time.
+            self.assertTrue(policy_button.disabled)
+            click("Back to study introduction")
+            next(
+                button
+                for button in app.sidebar.button
+                if button.label == "View full recruitment policy"
+            ).click().run(timeout=30)
             self.assertFalse(app.exception)
             click("Back to study introduction")
             click("Begin candidate screening")

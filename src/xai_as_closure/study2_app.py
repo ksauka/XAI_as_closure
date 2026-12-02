@@ -559,24 +559,25 @@ def _sidebar(session: Study2Session) -> None:
         st.caption(
             "Optional full documents for checking details beyond the recruitment brief."
         )
-        current_document = st.session_state.get("_study2_document")
-        if current_document:
-            current_label = {
-                "role": "job description",
-                "policy": "recruitment policy",
-                "cv": "candidate CV",
-            }.get(str(current_document), "source document")
-            st.caption(f"Currently viewing the {current_label}. You can switch directly.")
+        # Phase 1 (v19/v20) behaviour: one source document at a time.
+        document_active = bool(
+            st.session_state.get("_study2_document")
+            or st.session_state.get("_study2_citation_document")
+        )
+        if document_active:
+            st.caption("Close the open source document before opening another.")
         if st.button(
             "View full job description",
             key="sidebar_view_job_description",
             use_container_width=True,
+            disabled=document_active,
         ):
             _open_reference_document("role", "sidebar_reference_documents")
         if st.button(
             "View full recruitment policy",
             key="sidebar_view_recruitment_policy",
             use_container_width=True,
+            disabled=document_active,
         ):
             _open_reference_document("policy", "sidebar_reference_documents")
         if (
@@ -586,6 +587,7 @@ def _sidebar(session: Study2Session) -> None:
                 "View candidate CV",
                 key="sidebar_view_candidate_cv",
                 use_container_width=True,
+                disabled=document_active,
             )
         ):
             _open_reference_document("cv", "sidebar_source_documents")
@@ -639,9 +641,24 @@ def _introduction(session: Study2Session) -> None:
             "the recruiter records the screening decision."
         )
     st.info(
-        "For detailed role requirements and recruitment guidelines, use the "
-        "complete documents in the Source documents panel."
+        "For detailed role requirements and recruitment guidelines, recruiters "
+        "are advised to consult the complete documents when needed."
     )
+    role_column, policy_column = st.columns(2)
+    with role_column:
+        if st.button(
+            "View full job description",
+            key="introduction_full_role",
+            use_container_width=True,
+        ):
+            _open_reference_document("role", "introduction_summary")
+    with policy_column:
+        if st.button(
+            "View full recruitment policy",
+            key="introduction_full_policy",
+            use_container_width=True,
+        ):
+            _open_reference_document("policy", "introduction_summary")
 
     if st.button("Begin candidate screening", type="primary", use_container_width=True):
         previous_step = step
@@ -1064,7 +1081,8 @@ def _forcing(session: Study2Session, reference: str) -> None:
         }
         st.session_state["_study2_document"] = "role"
         st.session_state["_study2_document_focus"] = "4.1"
-        st.session_state["_study2_document_highlight"] = False
+        # Phase 1 (v19/v20) labelled JD 4.1 as the cited passage here; keep that view.
+        st.session_state["_study2_document_highlight"] = True
         st.session_state["_study2_active_source"] = None
         st.session_state["_study2_document_opened_at"] = visit["clicked_at_monotonic"]
         st.session_state["_study2_document_visit"] = visit
