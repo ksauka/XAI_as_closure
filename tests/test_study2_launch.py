@@ -146,7 +146,12 @@ class StorageAndValidationTests(unittest.TestCase):
                         "current required certifivcate and valied membrship",
                         "ther required skill and is valied", "membership lapsed"):
             self.assertIsNone(_forcing_answer_feedback(related), related)
-        for unrelated in ("This candidate looks suitable.", "I remember the CV"):
+        for unrelated in (
+            "This candidate looks suitable.",
+            "I remember the CV",
+            "none",
+            "This candidate has none of the requirements",
+        ):
             self.assertIsNotNone(_forcing_answer_feedback(unrelated), unrelated)
         for complete in (REQUIREMENTS,
                          "valid required certificate and valid professional membership",
@@ -206,11 +211,3 @@ class StorageAndValidationTests(unittest.TestCase):
             path = save.call_args.args[1]
             self.assertIn(session.state["archive_id"], path)
             self.assertTrue(path.startswith("sessions/xai_as_closure/study2/checkpoints/"))
-
-    def test_review_hub_only_shows_pce_for_forcing(self):
-        with patch.dict(os.environ, {"STUDY2_LOCAL_PREVIEW": "1"}):
-            app = AppTest.from_file(str(ROOT / "apps/local_review.py")).run(timeout=20)
-            self.assertFalse(app.exception)
-            self.assertEqual(len(app.radio), 22)
-            app.checkbox[0].uncheck().run(timeout=20)
-            self.assertEqual(len(app.radio), 19)

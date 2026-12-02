@@ -116,8 +116,11 @@ def _forcing_answer_feedback(answer: str) -> str | None:
     """
     if forcing_answer_coding(answer)["mentions_requirement"]:
         return None
-    return ("Look at the job description and enter its mandatory requirements in "
-            "your own words: the certification and the professional membership.")
+    return (
+        "Recall the job description's requirements, not the candidate's status. "
+        "Enter the qualifying certification, the professional membership, and "
+        "the hard rule that both must be current."
+    )
 
 
 def _forcing_unlocked(forcing: dict[str, Any]) -> bool | None:
