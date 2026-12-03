@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import tempfile
 import time
@@ -273,7 +274,11 @@ class MigratedInfrastructureTests(unittest.TestCase):
         # empty dict here would silently fall through to the real on-disk
         # .streamlit/secrets.toml. A placeholder key forces the override.
         app.secrets = {"_TEST_NO_STORAGE_SECRETS": "placeholder"}
-        app.run(timeout=20)
+        # Local session files go to a temporary folder, never the repository's data folder.
+        with tempfile.TemporaryDirectory() as directory, patch.dict(
+            os.environ, {"STUDY1_DATA_ROOT": directory}
+        ):
+            app.run(timeout=20)
         self.assertFalse(app.exception)
         self.assertFalse(app.error)
         self.assertTrue(any(radio.label == "Screening decision" for radio in app.radio))

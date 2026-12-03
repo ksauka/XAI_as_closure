@@ -30,7 +30,8 @@ if [[ ! -x "$base/venv/bin/streamlit" ]]; then
 fi
 install -m 600 "$source_root/.streamlit/secrets.toml" "$base/app/.streamlit/secrets.toml"
 
-install -m 0644 "$base/app/deploy/xai-study@.service" "$base/app/deploy/xai-study-tunnel.service" "$base/app/deploy/xai-study-sync.service" "$base/app/deploy/xai-study-sync.timer" "$units/"
+install -m 0644 "$base/app/deploy/xai-study@.service" "$base/app/deploy/xai-study-tunnel.service" "$base/app/deploy/xai-study-sync.service" "$base/app/deploy/xai-study-sync.timer" "$base/app/deploy/xai-study-health.service" "$base/app/deploy/xai-study-health.timer" "$units/"
+install -m 0755 "$base/app/deploy/check_xai_tunnel.sh" "$config/check_xai_tunnel.sh"
 loginctl enable-linger "$USER" >/dev/null 2>&1 || true
 systemctl --user daemon-reload
 for slug in $(awk '!/^#/ {print $1}' "$base/app/deploy/apps.tsv"); do
@@ -38,6 +39,7 @@ for slug in $(awk '!/^#/ {print $1}' "$base/app/deploy/apps.tsv"); do
 done
 
 systemctl --user enable --now xai-study-sync.timer
+systemctl --user enable --now xai-study-health.timer
 
 if [[ -s "$config/tunnel.token" ]]; then
   systemctl --user enable --now xai-study-tunnel.service

@@ -1,0 +1,133 @@
+\chapter{The deterministic decision agent and citation interface}
+
+\section{``Agentic'' does not necessarily mean generative}
+
+The participant-facing Study~2 system does \emph{not} call a live LLM. It is a
+deterministic, multi-stage decision pipeline whose stages have distinct roles:
+
+\begin{verbatim}
+EvidenceStore -> AssessmentPlanner -> EvidenceRetriever
+              -> CandidateEvaluator -> RecommendationPolicy
+              -> RecommendationRenderer
+\end{verbatim}
+
+This is agent-like orchestration: plan, retrieve, evaluate, decide, and render.
+Its outputs are frozen so every participant in the same cell receives the same
+scientific stimulus. A changing hosted model would threaten internal validity,
+reproducibility, latency, and auditability.
+
+\section{Stage contracts}
+
+The contracts live in \file{schemas.py}. Conceptually:
+
+\begin{description}
+  \item[Evidence store] exposes only passages registered for the current case.
+  \item[Planner] defines the assessment tasks and required evidence families.
+  \item[Retriever] selects evidence without inventing source text.
+  \item[Evaluator] produces the pre-registered case evaluation, including the
+        deliberately designed recommendation errors.
+  \item[Policy] restricts the decision to advance or reject.
+  \item[Renderer] applies explanation visibility and delivery register without
+        changing the verdict.
+\end{description}
+
+Separating these stages prevents a style manipulation from leaking into factual
+evaluation. Tests should establish that all four conditions sharing a candidate's
+underlying recommendation retain the same verdict, while only specified message
+and citation features vary.
+
+\section{Participant and audit projections}
+
+One internal object can expose two explicit projections. The participant payload
+contains only the assessment intended for the screen. The audit payload may add
+pipeline decisions, internal labels, source mappings, and version identifiers.
+Do not serialize the full internal object and then delete a few known fields;
+future fields can leak. Build the participant projection from an allowlist.
+
+\begin{lstlisting}[language=Python]
+def participant_payload(output: AgentOutput) -> dict:
+    return {
+        "verdict": output.verdict,
+        "blocks": [block.to_participant_dict()
+                   for block in output.blocks],
+        "visible_sources": list(output.visible_sources),
+    }
+\end{lstlisting}
+
+\section{Explanation and delivery are independent}
+
+Explanation presence controls whether rationale and citations are shown.
+Anthropomorphic delivery controls register: warm first-person language versus a
+procedural form. The renderer must not use one flag as a proxy for the other.
+There are four presentation combinations, crossed again with forcing.
+
+For explanation-absent procedural delivery, a bare decision plus neutral
+authority reminder is sufficient. Explanation-present cards contain prose with
+inline citations. The decisive rule is not ``make anthropomorphic text longer'';
+it is ``hold informational content constant as specified while manipulating
+delivery cues.'' Pairwise tests are essential.
+
+\section{Why a custom citation component}
+
+Native Markdown links can navigate away or cannot reliably return a structured
+click event with precise evidence identity. The project uses a local Streamlit
+component: Python sends message blocks and neutral citation tokens; JavaScript
+builds paragraph nodes and inline buttons; a click sends a token and nonce back;
+Python resolves the token to an allowlisted passage and renders the focused
+document view.
+
+The security boundary is important. JavaScript must use \cmd{textContent} and
+\cmd{createTextNode}, not concatenate untrusted text into \cmd{innerHTML}.
+
+\begin{lstlisting}[language=JavaScript]
+const paragraph = document.createElement("p");
+paragraph.appendChild(document.createTextNode(block.text));
+
+const button = document.createElement("button");
+button.type = "button";
+button.textContent = citation.label;
+button.setAttribute("aria-label", `Open evidence ${citation.label}`);
+button.addEventListener("click", () => {
+  sendValue({token: citation.token, nonce: crypto.randomUUID()});
+});
+paragraph.appendChild(button);
+\end{lstlisting}
+
+The nonce makes two clicks on the same citation distinct events. Python does not
+accept a document path or HTML fragment from the browser. It maps the opaque
+token through the server-owned case repository.
+
+\section{Focused evidence without losing task context}
+
+Opening a citation should take the participant to the relevant passage, visibly
+highlight it, and preserve a low-cost return to the assessment. The project
+renders the document inside the same application rather than launching many
+windows. Record the citation identifier, open time, and return time so analysis
+can distinguish explanation exposure from actual verification behaviour.
+
+Highlighting must be produced from structured passage boundaries, not an unsafe
+global string replacement over HTML. Escape source text first, then apply markup
+only around a known server-selected passage. Provide keyboard focus and a textual
+highlight cue; colour alone is insufficient.
+
+\section{Testing the component boundary}
+
+Test at least:
+
+\begin{itemize}
+  \item every visible token resolves to exactly one passage;
+  \item hidden explanations expose no source token in browser payloads;
+  \item arbitrary tokens are rejected;
+  \item labels and message text are rendered as text, not interpreted HTML;
+  \item repeated clicks create separate events;
+  \item the return action restores the same candidate and phase;
+  \item citation opening does not mutate a screening response.
+\end{itemize}
+
+\begin{practice}
+Write a tiny component-free prototype using ordinary Streamlit buttons beside
+sentences. Store a token-to-passage dictionary only on the server. Log open and
+close times. Once the protocol works, replace the layout with the JavaScript
+component while keeping the same Python contract. This teaches the distinction
+between interaction semantics and visual implementation.
+\end{practice}

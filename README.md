@@ -17,6 +17,8 @@ research stimuli. The Study 2 agent uses a bounded evidence-store → plan →
 retrieve → evaluate → recommend → render workflow and does not use live model
 generation to rewrite experimental content.
 
+For a guide to the manuscript, HAI poster, study data and historical files, see [PROJECT_FILE_GUIDE.md](PROJECT_FILE_GUIDE.md).
+
 ## Repository structure
 
 ```text
@@ -65,24 +67,26 @@ on its welcome page. These codes use a separate linkage namespace. Study 2 addit
 match the condition-locked application.
 
 For local or self-hosted deployment, `STUDY1_DATA_ROOT` and `STUDY2_DATA_ROOT`
-can point to protected storage. On Streamlit Community Cloud, configure
-`GITHUB_REPO` and `GITHUB_TOKEN` separately for every deployed app because its
-local filesystem is ephemeral and secrets are not shared between apps. A
+can point to protected storage. The participant applications are self-hosted on
+fixed local ports and published through the Cloudflare named tunnel described in
+[`docs/CLOUDFLARE_HOSTING.md`](docs/CLOUDFLARE_HOSTING.md). Configure
+`GITHUB_REPO` and `GITHUB_TOKEN` only where the private GitHub backup is enabled;
+these settings are independent of the public Cloudflare hostnames. A
 Study 1 launch checks for an existing checkpoint before starting, saves quietly during the task and waits for a confirmed final save at completion. Study 2 retains its private-storage launch check.
 
 Never commit `.env`, `.streamlit/secrets.toml`, participant data, or raw logs.
 
 ## Running the applications
 
-Study 1, revised-material expert assessment (version 2):
+Study 1 revised-material expert assessment (version 2, retained for inspection):
 
 ```bash
 streamlit run apps/study1_validation_v2.py
 ```
 
-Deploy this entry point as a separate Streamlit app. The previous
+The completed instrument can be inspected locally or through its reviewer demonstration; it is not a current recruitment route. The previous
 `apps/study1_validation.py` entry point is retained for the earlier instrument.
-The unpublished candidate uses shared v8 trimmed reference documents, instrument v9 and separate `round2_focused_trimmed` records. It presents two profiles, with Q7 and optional Q8 as the final review. Study 2 still uses all six profiles. Historical v7/v6 materials and records remain separate. See [the focused launch guide](study_CHI/STUDY1_FOCUSED_LAUNCH.md) and [local checks](study_CHI/STUDY1_TRIM_CHECKS.md). Develop locally and deploy only from a deliberately promoted `live` branch outside recruitment; current cloud settings have not yet been switched from `main`.
+The focused version uses shared v8 trimmed reference documents, instrument v9 and separate `round2_focused_trimmed` records. It presents two profiles, with Q7 and optional Q8 as the final review. Study 2 uses all six profiles. Historical v7/v6 materials and records remain separate. See the [validation protocol](study_CHI/docs/study1/STUDY1_VALIDATION_PROTOCOL.md) and [Cloudflare hosting guide](docs/CLOUDFLARE_HOSTING.md). Superseded launch and trim checklists are retained in the external recovery archive under `~/.local/share/xai-as-closure/repository_archive/2026-11-09/`.
 
 For an isolated local rehearsal with synthetic records and no remote writes:
 
@@ -129,7 +133,7 @@ python -m ruff check src tests apps
 python -m ruff format --check src tests apps
 ```
 
-Before any Study 2 pilot or deployment, run the frozen-instrument audit:
+Before rebuilding or redeploying a Study 2 application, run the frozen-instrument audit:
 
 ```bash
 PYTHONPATH=src python -m xai_as_closure.release_audit
@@ -140,14 +144,13 @@ explanation boundary, delivery register, or version identifier has drifted.
 
 ## Documentation
 
-- `docs/research_brief.md` — research questions and two-study design
-- `study_CHI/STUDY1_VALIDATION_PROTOCOL.md` — expert-validation procedure
-- `study_CHI/STUDY2_CONDITIONS.md` — condition definitions and invariants
-- `study_CHI/STUDY2_ANALYSIS_PLAN.md` — confirmatory outcomes, models, and exclusions
-- `study_CHI/STUDY2_DEPLOYMENT_CHECKLIST.md` — eight-condition pilot and launch gate
-- `study_CHI/STUDY2_MATERIAL_FREEZE.json` — executable material/version freeze
-- `study_CHI/APPLICATION_LOGGING_ARCHITECTURE.md` — linkage, logging, and storage
-- `study_CHI/HAI_MIGRATION_MAP.md` — mapping from the former HAI implementation
+- `analysis/study3/STUDY3_PLAN.md` — prospective follow-up plan
+- `study_CHI/docs/study1/STUDY1_VALIDATION_PROTOCOL.md` — expert-validation procedure
+- `study_CHI/docs/study2/STUDY2_CONDITIONS.md` — condition definitions and invariants
+- `study_CHI/docs/study2/STUDY2_ANALYSIS_PLAN.md` — confirmatory outcomes, models, and exclusions
+- `study_CHI/manifests/study2/STUDY2_MATERIAL_FREEZE.json` — executable material/version freeze
+- `study_CHI/docs/operations/APPLICATION_LOGGING_ARCHITECTURE.md` — linkage, logging, and storage
+- `~/.local/share/xai-as-closure/repository_archive/2026-11-09/previous_repo_archive_2026-11-04/study_CHI/HAI_MIGRATION_MAP.md` (external archive) — mapping from the former HAI implementation
 
 ## Responsible use
 
@@ -157,4 +160,4 @@ not be used to make real employment, screening, promotion, or hiring decisions.
 
 ## Current Study 2 analysis
 
-The [v2 analysis plan](study_CHI/STUDY2_ANALYSIS_PLAN.md) specifies diagnostic reliance, H1/H3 confirmatory tests and H2 estimation. [Analysis tools](analysis/study2/README.md) reproduce precision planning and check operational inputs. [Operational specifications](study_CHI/STUDY2_OPERATIONAL_SPEC.json) keep unavailable final survey and pilot values explicit rather than declaring recruitment readiness.
+The [analysis plan](study_CHI/docs/study2/STUDY2_ANALYSIS_PLAN.md) specifies diagnostic reliance, the H1/H3 testing family and H2 estimation. [Analysis tools](analysis/study2/README.md) prepare the private exports and reproduce the models. The [operational specification](study_CHI/manifests/study2/STUDY2_OPERATIONAL_SPEC.json) records the implemented versions and scoring rules.

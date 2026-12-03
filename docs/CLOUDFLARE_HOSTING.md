@@ -58,6 +58,35 @@ bash ~/.local/share/xai-as-closure/app/deploy/release.sh
 
 A restart reconnects any open tab, which resumes from the local copy.
 
+`deploy/release.sh` also installs and enables `xai-study-sync.timer`, which uploads
+Study 2 sessions whose GitHub backup did not finish while the page was open
+(`journalctl --user -u xai-study-sync.service` shows each run). If `git pull` fails
+with "Permission denied (publickey)", load the key first:
+`eval "$(ssh-agent -s)" && ssh-add`.
+
+It also enables `xai-study-health.timer`. Every two minutes it probes two public
+study routes. After two consecutive failures it restarts only the XAI tunnel;
+the Streamlit apps and local session data are not restarted or modified. This
+covers a stale `cloudflared` process that systemd still reports as running.
+
+### Start automatically after Windows boot
+
+WSL must be launched by Windows before WSL's systemd user services can start.
+Run `deploy/register_xai_wsl_startup.ps1` once in Windows PowerShell. It creates
+the logon task `XAI as Closure - start WSL services`, which starts Ubuntu-22.04;
+the enabled systemd services then start the apps, tunnel, backup timer and
+health timer. Verify after a reboot with:
+
+```bash
+systemctl --user is-active xai-study-tunnel.service
+systemctl --user is-active xai-study-health.timer
+```
+
+If Windows denies task registration, copy `deploy/start_xai_wsl.vbs` to the
+Windows Startup folder (`%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup`).
+It is a non-administrator fallback that launches the same WSL distribution
+silently at logon.
+
 ## Researcher test IDs
 
 `STUDY_TEST_IDS` in `.streamlit/secrets.toml` (comma-separated) lists IDs that may

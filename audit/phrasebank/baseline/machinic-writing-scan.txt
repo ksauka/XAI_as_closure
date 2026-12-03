@@ -1,0 +1,384 @@
+---
+name: machinic-writing-scan
+description: >
+  Use this skill whenever Kudzai wants a draft checked for hidden AI-like
+  writing patterns, over-smoothed prose, repetitive paragraph architecture,
+  or statistically over-managed wording that may trigger reviewer suspicion.
+  Trigger on phrases like "check this for AI patterns", "does this sound
+  machine-written", "scan for machinic writing", "reviewer suspicion",
+  "AI giveaways", "too smooth", "GPT-like", or any request to audit prose
+  for engineered writing signals — even if the user just says "does this
+  sound like me?" Always use this skill before the academic-writing skill
+  if the user asks for a writing audit or scan rather than a rewrite.
+---
+ 
+# Machinic Writing Scan
+ 
+## Purpose
+ 
+This skill audits academic prose for mechanical rhetorical patterns, even
+when individual sentences are grammatical and factually accurate. The goal
+is to diagnose weaknesses in how an argument is expressed, without making
+claims about how the text was authored. A passage can be technically correct and still read as engineered. This scan
+finds those passages. Detectors may flag legitimate academic language and
+cannot establish how a passage was authored. The diagnostic target is
+observable argumentative and linguistic weakness, not a detector score.
+ 
+Do not comment on the contribution, the argument, or the structure of the
+paper unless the structural feature itself is the machinic signal. Do not
+rewrite the whole text unless the user explicitly asks. Flag. Explain.
+Offer a tighter replacement in the author's voice.
+ 
+---
+ 
+## 1. The Fifteen Signal Types
+ 
+### S1 — Uniform Sentence Rhythm
+ 
+The sentence lengths across a paragraph follow a pattern too consistent to
+be natural: medium, medium, long, medium, medium, long. Or every sentence
+runs roughly 20–30 words. Human writing has irregular rhythm; machine
+writing tends toward a comfortable metronomic band.
+ 
+**Flag when:** Three or more consecutive sentences fall within 5 words of
+each other in length, especially when the content is varied enough that
+irregular rhythm would be natural.
+ 
+---
+ 
+### S2 — Repeated Paragraph Motion
+ 
+Every paragraph follows the same internal template: opening claim, two
+pieces of supporting evidence, closing implication sentence. Or: context
+sentence, elaboration, hedged forward-looking claim. When all paragraphs in
+a section move through identical beats, the structure was likely imposed
+externally.
+ 
+**Flag when:** Two or more consecutive paragraphs share the same three-part
+or four-part internal motion, with the same beat landing in the same
+position.
+ 
+---
+ 
+### S3 — Excessive Transition Scaffolding
+ 
+Over-use of explicit connective tissue: "Building on this," "In this
+context," "As noted above," "Taken together," "Against this background,"
+"In light of this," "Drawing on these insights." These transitions perform
+the work of organising text that already follows a clear logical sequence.
+The scaffolding becomes visible precisely because it is unnecessary.
+ 
+**Flag when:** More than two explicit scaffolding transitions appear per
+page, or when the same transition phrase appears more than once in a
+section.
+ 
+---
+ 
+### S4 — Over-Complete Paragraph Endings
+ 
+Paragraphs that close by summarising what the paragraph just said, before
+the next paragraph opens, as if placing a neat bow. Human writers
+frequently end on a tension, a claim, or mid-thought — trusting the reader.
+Machinic prose tends to resolve every paragraph fully and explicitly.
+ 
+**Flag when:** A paragraph ends with a sentence that restates the
+paragraph's opening claim in different words, adds no new information, and
+uses phrases such as "this illustrates," "this demonstrates that," "thus
+confirming that," "as shown above."
+ 
+---
+ 
+### S5 — Abstract Contribution Language
+ 
+Sentences that assert significance without specifying content: "This
+finding has important implications for the field," "These results contribute
+to a growing body of evidence," "This study advances our understanding of
+conversational AI," "The present work extends prior research in meaningful
+ways." These phrases gesture at importance without naming it. They are
+placeholders left by a generator that ran out of specifics.
+ 
+**Flag when:** A sentence claims contribution, implication, or significance
+without naming the specific mechanism, finding, or audience that would
+benefit.
+ 
+---
+ 
+### S6 — Backstage Drafting Language
+ 
+Language that reflects the drafting process rather than the finished
+argument: "It is worth noting that," "It is important to highlight that,"
+"It should be mentioned that," "One important aspect to consider is," "It
+is also relevant to note." These constructions were used to introduce a
+point during composition and were never removed. They belong to the writer's
+internal monologue, not the manuscript.
+ 
+**Flag when:** Any sentence opens with these constructions.
+ 
+---
+ 
+### S7 — Invisible Prompt-Like Symmetry
+ 
+Arguments are presented in symmetrical pairs or triplets that mirror each
+other structurally: "While X enables Y, Z constrains W." "On one hand,
+A supports B. On the other hand, C complicates D." When applied to content
+that is not genuinely symmetrical, this structure imposes a false balance
+that signals the text was produced in response to a prompt asking for
+"both sides" or "pros and cons."
+ 
+**Flag when:** Two or more consecutive sentences or clause pairs mirror
+each other in grammatical structure and argumentative posture, but the
+underlying claims do not genuinely balance each other.
+ 
+---
+ 
+### S8 — Clean but Low-Pressure Prose
+ 
+Prose that reads smoothly but asserts nothing strongly. Every sentence is
+hedged, every claim qualified, every implication softened. The result is
+text that is technically defensible but intellectually inert. No sentence
+takes a risk. No claim commits to a position that a reader could push
+back on.
+ 
+**Flag when:** A paragraph of five or more sentences contains no claim
+that could be challenged or falsified, and every main verb is a hedge
+("suggests," "may indicate," "appears to," "could be interpreted as,"
+"is consistent with"). Distinguish from appropriate scientific hedging —
+the signal is hedging without any anchor claim.
+ 
+---
+ 
+### S9 — Repeated Contrast Structures
+ 
+Overuse of contrastive framing: "While X, Y," "Although X, Y," "Despite
+X, Y," "Whereas X, Y." Each individual instance is grammatically correct.
+The signal emerges when three or more contrastive structures appear in a
+single paragraph or when the content being contrasted is not actually in
+tension — the contrast is rhetorical filler.
+ 
+**Flag when:** More than two contrastive clauses appear in a single
+paragraph, or when the contrast structure is applied to items that are
+complementary rather than genuinely opposed.
+ 
+---
+ 
+### S10 — Overused Closure Phrases
+ 
+High frequency of "therefore," "together," "this suggests," "this
+indicates," "taken together," "collectively," "overall," "in sum,"
+and "in conclusion" appearing outside of the actual conclusion section.
+These words perform the function of wrapping up reasoning at scale.
+Machine text uses them to close local reasoning loops at the paragraph or
+section level, producing a text where everything is concluded too often.
+ 
+**Flag when:** More than three of these closure phrases appear per 500
+words, or when "therefore" or "together" appears more than once per page
+in a non-results, non-conclusion section.
+ 
+---
+ 
+### S11 — Coverage-First Capability Bundles (strong signal)
+
+Three or more evenly weighted abstract capabilities are stacked to look
+comprehensive, especially in sentences cataloguing AI research systems:
+"citation-grounded synthesis, multi-agent scholarly writing and review,
+and evidence-traceable manuscript development with human approval gates."
+The clause may be accurate and fully cited, yet its grammatical symmetry
+substitutes coverage for an actual observation about one research problem.
+
+**Flag when:** A sentence packages three or more broad capacities as
+parallel noun phrases without explaining their relationship, or a triple
+citation is used to conceal rather than clarify the distinct claims of
+its sources. Grouped citations are permissible when they support a genuinely
+shared proposition.
+
+**Repair:** State the consequential advance in a concrete research setting,
+then identify the specific unsolved judgement. If separate capacities are
+necessary, explain the relation rather than merely listing them. Avoid
+merely breaking the original inventory into three uniform sentences.
+
+---
+
+### S12 — Abstract-Noun Method Chains (moderate to strong signal)
+
+The writer uses a generic verb such as "connects", "integrates" or
+"supports" followed by a chain of process nouns: "source interpretation,
+construct specification, theoretical comparison, and argument development."
+The reader learns the names of stages, but not which judgement matters or
+what a source or comparison actually warrants.
+
+**Flag when:** Four or more abstract process nouns appear in a series,
+or fewer items recur across multiple sentences without a grounded case.
+Distinguish a necessary methods sequence from an introduction or abstract
+that uses a process chain to simulate specificity.
+
+**Repair:** Identify one theoretically consequential transition and explain
+it through its input, operation, evidence and possible mistake. Keep the
+complete sequence in the methodology or a diagram if it is needed there.
+
+---
+
+### S13 — Abstract Evaluation and Status Piles (strong signal)
+
+Broad research-status terms and outcome categories appear in polished
+clusters: "partial feasibility", "attribution, interpretation, and
+assessment failures", "comparative evaluation of theoretical adequacy,
+claim support, contribution fulfilment and human oversight", or "an
+executable, testable framework for transparent and accountable...".
+The prose sounds report-like without disclosing what happened or will be
+tested in a form a reader can check.
+
+**Flag when:** Three or more non-operationalised outcome or failure labels
+are stacked in an abstract/contribution sentence, or two or more broad
+adjectives qualify an unspecified framework or method. Categories may be
+listed in evaluation protocols where each has an operational definition.
+
+**Repair:** Give one verified result or a bounded evaluation question.
+Preserve distinctions between demonstrated feasibility and untested
+validity. Move technical outcome names to the evaluation section.
+
+---
+
+### S14 — Stock Caution Displacing an Argument (moderate to strong signal)
+
+Formulas such as "remains contested", "including the risk of converging
+on familiar theoretical accounts" and "preserve the reasoning through
+which theoretical contributions are developed and assessed" replace a
+named disagreement or identifiable theoretical mechanism with familiar,
+safely hedged language. The issue is not caution itself; it is caution
+without a position that could be challenged.
+
+**Flag when:** These stock constructions recur or appear where the text
+could instead say which cited scholar argues what, why, and under what
+conditions. Avoid attributing a more forceful claim than the source makes.
+
+**Repair:** State the specific theoretical or methodological conflict,
+using the actual terms of the cited sources and the consequence for the
+present question. Keep uncertainty where the evidence requires it.
+
+---
+
+### S15 — Automatic Contrast and Noun-Heavy Pivot (moderate signal)
+
+An opening like "Yet genuine citations do not necessarily..." can become
+a stock bridge between a catalogue of AI capabilities and a generic
+caution about theory. This is often accompanied by further lists of
+"recognisable constructs", "coherent propositions" and "clear
+contributions". No concrete link between what the prior systems do and
+what fails has been established.
+
+**Flag when:** "Yet", "however", or "these concerns cannot..." introduces
+a conclusion whose support has not been explained, or the sentence joins
+several broad claims with a single catch-all citation.
+
+**Repair:** Identify a supported failure mechanism or specific source
+finding. Retain a sharp contrast when it follows from the evidence; do
+not ban 'yet' or 'however' by word alone.
+
+---
+
+## 2. Scan Protocol
+ 
+Read the full passage before flagging. Do not flag on first read — complete
+a full pass to calibrate against the author's genuine baseline patterns,
+then return to flag.
+ 
+For each flagged item, produce a structured entry:
+ 
+```
+PASSAGE: [exact phrase or sentence]
+SIGNAL: [S1–S15 + name]
+DIAGNOSIS: [why this specific instance sounds engineered]
+REPLACEMENT: [tighter version in the author's voice]
+```
+ 
+Replacement text must follow the author's voice rules:
+- Long, information-dense sentences are correct
+- Passive voice is correct
+- Repetition of technical terms is correct
+- No em-dashes
+- No elegant variation
+- B2-level academic vocabulary, formal but not embellished
+- British English spelling
+ 
+Do not write "this is a great sentence but..." Smoothness is not a
+compliment if the smoothness is itself the problem.
+ 
+---
+ 
+## 3. Signals That Often Co-occur
+ 
+Some signal clusters are common and should be checked together:
+ 
+**Cluster A — Machine-smooth paragraph:** S2 + S4 + S10. The paragraph
+opens with a clean topic sentence, fills with balanced evidence, closes
+with a summary statement, and appends "together, these findings suggest."
+ 
+**Cluster B — Hollow significance:** S5 + S8. The passage asserts
+importance but provides no falsifiable claim and hedges every predicate.
+ 
+**Cluster C — Scaffolding overload:** S3 + S6 + S10. The passage is held
+together by connective phrases that would not be needed if the argument
+were stated directly.
+
+**Cluster D — Coverage without a claim:** S11 + S12 + S13. A sentence
+inventories AI features, theory-elaboration operations, failure labels or
+evaluation categories, but never develops the specific research judgement.
+
+**Cluster E — Generic academic caution:** S8 + S14 + S15. A polished
+capability summary turns into a stock 'Yet' or 'remains contested' pivot,
+followed by generalised concern rather than a sourced explanatory conflict.
+ 
+---
+ 
+## 4. Thresholds
+ 
+A single instance of any signal is worth noting but not alarming if the
+surrounding prose is otherwise grounded. Flag it, note it is isolated.
+Two instances of the same signal type in a single paragraph is a clear
+flag. Three or more instances across a section is a systemic pattern —
+report it as such, not as isolated flags.
+
+Treat an S11 or S13 sentence that closely fits the provided strong-signal
+examples as a high-priority revision even if it occurs only once. Do not
+infer AI authorship from a signal. A scientifically necessary list is not
+a failure merely because it contains three or more elements.
+ 
+---
+ 
+## 5. What This Skill Does Not Do
+ 
+- It does not evaluate whether the argument is correct.
+- It does not check citation accuracy.
+- It does not rewrite for contribution or framing.
+- It does not praise passages that are free of machinic signals.
+- It does not apply the academic-writing banned word list (that is the
+  academic-writing skill's job — use both skills if both are needed).
+- It does not score AI authorship, predict detector decisions, or optimise
+  the prose for a detector. It must not insert artificial irregularity,
+  grammatical errors or unsourced specifics to evade a classifier.
+ 
+---
+ 
+## 6. Mandatory Pre-Delivery Pass
+
+For any new or revised abstract, introduction, theory contribution or
+related-work section, perform a second pass specifically for S11–S15.
+Mark every sentence that introduces a system, research stage, limitation,
+evaluation plan or contribution. Ask what single claim that sentence makes,
+which source supports it, and whether it names a concrete relation or
+failure. Rework the sentence if it is mainly a coverage inventory.
+Review paragraph movement across the whole section, not just sentence
+choice. Keep the stated word limit and don't delete scientifically needed
+technical details; relocate them to the appropriate section if required.
+
+---
+
+## 7. Integration with academic-writing Skill
+ 
+This skill runs a different pass to the academic-writing skill. The
+academic-writing skill enforces voice, bans puffery, and corrects
+formatting. This skill detects structural and rhythmic patterns that
+survive those corrections. A text can pass the academic-writing checklist
+and still fail the machinic scan. Run this skill first when the user
+suspects the text reads as AI-generated; run academic-writing when the
+user wants to produce or refine text to their voice.

@@ -1,0 +1,162 @@
+\chapter{Python design patterns used by the project}
+
+\section{Values, identity, and mutation}
+
+Python variables name objects. Assignment does not copy a list or dictionary;
+it creates another reference. This matters when session state is restored or an
+event payload is reused.
+
+\begin{lstlisting}[language=Python]
+a = {"responses": []}
+b = a
+b["responses"].append("advance")
+assert a["responses"] == ["advance"]  # same dictionary
+\end{lstlisting}
+
+Use immutable domain values where possible. The project uses frozen data classes
+for conditions and response structures. They communicate that a value is a fact,
+not a container intended for incidental edits.
+
+\begin{lstlisting}[language=Python]
+from dataclasses import dataclass
+from typing import Literal
+
+Verdict = Literal["advance", "reject"]
+
+@dataclass(frozen=True)
+class Condition:
+    code: str
+    explanation: bool
+    anthropomorphic: bool
+    forcing: bool
+\end{lstlisting}
+
+\term{Type hints} document contracts and enable static tools, but Python does not
+enforce them automatically. Runtime boundary validation is still required for
+URLs, JSON, query parameters, restored snapshots, and model output.
+
+\section{Pure functions}
+
+A pure function returns the same output for the same input and has no observable
+side effect. It is the easiest unit to reason about.
+
+\begin{lstlisting}[language=Python]
+def next_phase(*, forcing: bool) -> str:
+    return "forcing" if forcing else "agent"
+\end{lstlisting}
+
+Time, randomness, files, environment variables, and network requests make a
+function impure. Do not pretend they do not exist; isolate or inject them.
+
+\begin{lstlisting}[language=Python]
+from collections.abc import Callable
+from datetime import datetime, timezone
+
+Clock = Callable[[], datetime]
+
+def stamp_event(payload: dict, clock: Clock) -> dict:
+    return {**payload, "recorded_at": clock().isoformat()}
+
+fixed_clock = lambda: datetime(2026, 9, 20, tzinfo=timezone.utc)
+\end{lstlisting}
+
+The same rule applies to candidate ordering. A cryptographic digest of a stable
+seed creates reproducible pseudorandom order without global random state. Given
+the same session seed, refresh and resume produce the same order.
+
+\section{Validation at boundaries}
+
+Trust objects created inside the domain less cautiously than strings arriving
+from outside. Convert once at the boundary:
+
+\begin{lstlisting}[language=Python]
+ALLOWED = {"advance", "reject"}
+
+def parse_verdict(raw: object) -> str:
+    if not isinstance(raw, str):
+        raise TypeError("verdict must be text")
+    value = raw.strip().lower()
+    if value not in ALLOWED:
+        raise ValueError("unsupported verdict")
+    return value
+\end{lstlisting}
+
+Good validation errors name the violated rule without exposing secrets. Validate
+all restored state again. A JSON file may be truncated, manually edited, from an
+older schema, or associated with another condition.
+
+\section{Exceptions and failure policy}
+
+An exception is a control signal for an operation that cannot fulfil its
+contract. Decide which layer can act:
+
+\begin{itemize}
+  \item invalid participant response: show a specific, recoverable UI message;
+  \item incompatible snapshot: stop rather than silently start a second session;
+  \item remote backup failure: keep the local primary record and retry later;
+  \item missing frozen material: fail startup loudly;
+  \item cosmetic rendering problem: preserve the task if the safe fallback is valid.
+\end{itemize}
+
+Avoid \cmd{except Exception: pass}. It turns evidence into mystery. If a broad
+catch protects the participant flow, log the exception with context, retain a
+durable retry record, and expose an operator-visible health signal.
+
+\section{Protocols and dependency inversion}
+
+A protocol describes behaviour an object must provide. It is ideal for network
+clients and future LLM providers.
+
+\begin{lstlisting}[language=Python]
+from typing import Protocol
+
+class BackupStore(Protocol):
+    def put(self, session_id: str, payload: bytes) -> None: ...
+
+class MemoryBackup:
+    def __init__(self) -> None:
+        self.items: dict[str, bytes] = {}
+    def put(self, session_id: str, payload: bytes) -> None:
+        self.items[session_id] = payload
+\end{lstlisting}
+
+Application logic can accept \cmd{BackupStore}; tests use memory, production uses
+GitHub. The high-level rule no longer imports a specific HTTP client.
+
+\section{Serialization and schema versions}
+
+JSON supports objects, arrays, strings, numbers, booleans, and null. It does not
+preserve Python classes or datetimes automatically. Convert explicitly and place
+a version in every durable object.
+
+\begin{lstlisting}[language=Python]
+payload = {
+    "schema_version": "study2-state-v10",
+    "session_id": session.session_id,
+    "phase": session.phase,
+    "updated_at": updated_at.isoformat(),
+}
+\end{lstlisting}
+
+When a schema changes, choose deliberately among backward-compatible reading, a
+migration, a new namespace, or refusal. Never guess field meaning based only on
+whether a key happens to exist.
+
+\section{Concurrency in this project}
+
+The background saver uses a thread pool so a participant does not wait for a
+remote GitHub request. Threads share memory, so updates must be coordinated. The
+important idea is \term{coalescing}: while revision 4 is uploading, revisions 5,
+6, and 7 need not each upload; retain the newest pending revision and send 7 next.
+Local state remains the source of truth.
+
+On disk, multiple processes can append or replace data. The storage layer uses
+file locks, writes a temporary file, flushes it, calls \cmd{fsync}, and atomically
+replaces the destination. This prevents readers seeing half a JSON document.
+
+\begin{checkpoint}
+You should now be able to explain: frozen data classes, pure functions,
+dependency injection, runtime validation, schema versions, atomic replacement,
+and coalescing. These are not decorative patterns; each prevents a concrete
+failure in a rerun-based, resumable research application.
+\end{checkpoint}

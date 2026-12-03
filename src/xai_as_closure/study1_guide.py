@@ -56,7 +56,7 @@ def _render_markdown_with_images(markdown: str, root: Path) -> None:
 def render_study1_guide() -> None:
     """Render the public guide without initialising or saving a study session."""
     root = Path(__file__).resolve().parents[2]
-    guide_path = root / "study_CHI" / "STUDY1_STUDY_GUIDE.md"
+    guide_path = root / "study_CHI" / "docs" / "study1" / "STUDY1_STUDY_GUIDE.md"
     markdown = guide_path.read_text(encoding="utf-8")
     if markdown.startswith("# Study 1 Guide"):
         markdown = markdown.removeprefix("# Study 1 Guide").lstrip()

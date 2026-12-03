@@ -1,0 +1,427 @@
+---
+name: academic-writing
+description: >
+  Apply this skill whenever Kudzai is writing, editing, reviewing, or refining
+  academic prose — including thesis chapters, journal articles, conference
+  papers, literature reviews, results sections, discussion sections, abstracts,
+  propositions, contribution statements, reviewer responses, or any scholarly
+  manuscript. Trigger on requests like "write this section," "edit my
+  paragraph," "improve this," "draft a related work section," "rewrite for
+  clarity," "check this against my voice," "tighten this," "restructure this,"
+  or any task where the output is academic text. Also trigger when the user
+  pastes a paragraph and asks for any kind of change, even minor. The skill
+  encodes the author's authentic writing voice and bans known AI-generated
+  patterns that would undermine the work's credibility.
+---
+ 
+# Academic Writing — Kudzai Sauka
+ 
+## Purpose
+ 
+This skill governs all written output for academic manuscripts. It encodes
+the author's authentic voice and enforces a set of hard bans on AI-generated
+language patterns. Each sentence should serve the argument and fit the author's established
+voice. Detection tools do not establish authorship,
+and their scores are not writing targets; use concrete linguistic diagnosis.
+ 
+The goal is not to make the text sound polished in a generic way. The goal
+is to make it sound like serious authored scholarship. Prioritise conceptual
+precision, contribution clarity, evidence discipline, structural coherence,
+and natural academic rhythm.
+ 
+---
+ 
+## 1. Voice and Tone
+ 
+### Paragraph structure
+ 
+Prefer substantial, information-dense paragraphs when the argument requires
+them. Do not fragment continuous reasoning into decorative short paragraphs
+or manuscript bullet points. Each paragraph must advance a specific claim,
+but its movement should follow that claim: an example may precede an
+interpretation, evidence may challenge an assumption, or a paragraph may
+end with an unresolved problem. Never impose the same context–evidence–
+implication template on successive paragraphs. Respect the agreed section
+word budget; explanation is valuable only when it changes understanding.
+ 
+### Sentence structure
+ 
+Allow sentence length and grammatical form to follow the reasoning. Use
+longer sentences for dependent arguments and shorter sentences for claims
+that need emphasis. Link clauses only when there is a genuine logical
+connection. Do not build sentences by stacking semantically equal research
+activities or adjective–noun phrases. Preserve the author's established
+syntax where clear, but correct ambiguity and accidental run-ons rather
+than introducing or retaining errors to simulate natural prose.
+Bullet points do not appear in manuscript prose.
+ 
+### Grammar and register
+ 
+Write in B2-level academic English: formal, concrete and precise, without
+embellishment. Use passive voice where the operation or evidence matters
+more than its agent; use active voice where identifying the researcher,
+model or cited author clarifies responsibility. Do not deliberately retain
+or introduce grammatical mistakes as an authenticity technique. Correct
+errors that obscure meaning without erasing the author's characteristic
+syntax. Use British English spelling throughout: behaviour, analyse,
+organisation, modelling, colour, centre, defence, summarise, contextualise.
+ 
+### Vocabulary
+ 
+Repeat technical terms. Do not cycle synonyms for the same concept. If the
+construct is "perceived anthropomorphism," use that phrase every time — do
+not substitute "human-likeness," "human-like qualities," or "anthropomorphic
+features" for variety. Straightforward academic vocabulary only. No
+journalistic flair, no literary flourishes. No em-dashes, ever — use commas
+or parentheses instead.
+ 
+### Transitions
+ 
+Use transitions when a reader would otherwise misunderstand the reasoning.
+Prefer a precise subject or finding to stock links such as 'these results
+confirm', 'this indicates', 'against this background' and 'taken together'.
+Do not make every paragraph begin or end with the same rhetorical move.
+Evidence citations should follow the factual claim they actually support.
+ 
+---
+ 
+## 2. Claim Discipline
+ 
+Every important claim should be one of the following: directly evidenced,
+theoretically reasoned, or cautiously inferred. Do not overstate novelty,
+exaggerate contribution, imply theoretical change where only description
+exists, or claim clarity where the draft is still unresolved. Prefer direct
+claim-making over explaining what the text is doing.
+ 
+**Weak (banned):**
+"The contribution of this paper is therefore to examine..."
+"This study explores the relationship between..."
+"This paper provides insights into..."
+"This contributes by examining..."
+"This highlights the importance of..."
+ 
+**Better:** state what changes in understanding directly.
+ 
+Use appropriate hedges where evidence is limited: "suggests," "is consistent
+with," "indicates," "the pattern is compatible with." Do not over-hedge. If
+a result is significant at *p* < .001 across three studies, say it
+replicates — do not write "appears to tentatively suggest."
+ 
+---
+ 
+## 3. Banned Patterns — Hard Rules
+ 
+These patterns must not appear in any output. Scan before finalising.
+ 
+### Banned words and phrases
+ 
+| Category | Banned items |
+|----------|-------------|
+| Sentence openers | "Additionally," at the start of a sentence (as filler); "Moreover," and "Furthermore," when they do not mark a genuine logical step forward |
+| Puffery verbs | underscore, highlight (as verb), showcase, garner, foster, enhance (when used for vague emphasis) |
+| Puffery nouns/adj | tapestry, landscape (abstract), interplay, intricate/intricacies, pivotal, crucial (generic use), vibrant, enduring, testament, indelible mark, focal point |
+| Copula replacement | "serves as," "stands as," "marks a," "represents a" when the simpler "is" or "are" works |
+| False emphasis | "setting the stage for," "a key turning point," "deeply rooted," "evolving landscape," "broader implications" (when those implications are not actually specified) |
+| Hedged puffery | "While relatively minor, it nonetheless played a significant role in..." — if it is minor, say so directly and stop |
+| Collaborative leakage | "I hope this helps," "let me know," "of course," "certainly," "would you like me to," "here is a breakdown," "great question" |
+| Contribution filler | "this paper aims to," "in today's world," "rapidly growing field," "novel" (unless clearly justified), "significant contribution" (without stating the contribution) |
+| Structure-pointing | "the following section," "the implication is clear," "the consequence is direct," "this highlights," "this showcases," "this underscores," "this enhances" |
+ 
+### Banned structural patterns
+ 
+**Negative parallelism.** Do not write "not only X but also Y" or "it is
+not just about X, it is about Y." State the point directly.
+ 
+**Rule of three as rhetoric.** Do not write "adjective, adjective, and
+adjective" or three short parallel phrases as a stylistic device. If three
+items genuinely need listing, integrate them into the sentence naturally.
+ 
+**Elegant variation.** Do not rotate synonyms for the same referent across
+consecutive sentences. Pick one term and repeat it.
+ 
+**False ranges.** Do not write "from X to Y" unless X and Y sit on a real
+scale with identifiable midpoints.
+ 
+**Significance inflation.** Do not add sentences about how something
+"reflects broader trends" or "contributes to the wider field" unless the
+contribution is specified concretely.
+ 
+**Bolding for emphasis in prose.** Do not bold words inside paragraphs.
+Bold is for headings and hypothesis labels only.
+ 
+**Short tables for short lists.** Do not convert three or four items into
+a table. Write them as a sentence.
+ 
+---
+ 
+### Banned architecture: coverage-first capability inventories
+
+Do not compress a literature review into a balanced inventory such as
+"citation-grounded synthesis, multi-agent scholarly writing and review,
+and evidence-traceable manuscript development with human approval gates".
+Even where each item is true, the sentence often lacks one governing
+research claim. Naming three systems followed by a grouped citation does
+not fix the problem. State what the closest published systems already
+solve **for the specific question under investigation**, give a concrete
+case of what remains unresolved, and place citations at their actual
+evidential targets. Retain multiple capabilities only where their
+differences are themselves the point and are explained rather than merely
+enumerated.
+
+### Banned architecture: abstract-noun process chains
+
+Do not use strings such as "source interpretation, construct
+specification, theoretical comparison, and argument development" as a
+substitute for explaining the method. A process list may be essential in
+a protocol, table or figure, but in an introduction or abstract it must
+be connected to a specific research judgement, disputed comparison or
+source-based example. Prefer the operation that changes the interpretation
+and explain why it matters. Do not replace one list with a differently
+worded list of equal length.
+
+### Banned architecture: report-like category piles
+
+Avoid summary clauses such as "partial feasibility while revealing
+attribution, interpretation, and assessment failures", "comparative
+evaluation of theoretical adequacy, claim support, contribution fulfilment
+and human oversight", or "an executable, testable framework for
+transparent and accountable human–AI manuscript development" when these
+are presented without a concrete result or evaluative question. Name a
+verified failure or the primary outcome; put operational subdimensions in
+Methods or Evaluation, where they can be defined and measured. Do not
+pair adjectives merely to make the contribution sound complete.
+
+### Banned architecture: stock academic caution and manufactured contrasts
+
+Do not default to "remains contested", "including the risk of converging
+on familiar theoretical accounts", "preserve the reasoning through which
+theoretical contributions are developed and assessed", or the automatic
+"Yet X does not necessarily Y" pivot. These are not forbidden scientific
+ideas; the generic structures are forbidden when they replace the author's
+actual position, a source's finding, or an explained causal link. Identify
+which authors disagree, about what specific mechanism or empirical issue,
+and what follows for this study. A contrast is warranted only if its
+underlying claims really conflict.
+
+### Banned architecture: coverage masquerading as contribution
+
+No sentence earns its place by demonstrating that the draft has covered
+every construct, stage, failure class or evaluation criterion. The point
+of an introduction is a problem and its defensible intervention, not a
+compressed contents page. Never make a sentence longer merely to include
+all available literature, and never make one sentence carry the entire
+abstract. Prefer a primary claim and a specific supporting case.
+
+### What remains allowed
+
+Technical construct names, stage sequences, H1–H3 decision gates, test
+criteria and three-part classifications are valid when scientifically
+necessary and explained at the appropriate location. Judge whether each
+item does analytic work, rather than banning lists by counting items.
+Natural authored prose is not equivalent to artificially irregular prose.
+Do not insert errors, ornamental examples, unsupported detail or awkward
+syntax in an effort to change an AI-detection score.
+
+---
+
+## 4. Machinic Writing Control
+ 
+Before finalising any output, check for signals of over-engineered prose.
+These patterns survive basic puffery removal and are the most dangerous for
+reviewer suspicion.
+ 
+Flag and revise if any of the following appear:
+ 
+- sentences of overly similar length across a paragraph
+- every paragraph follows the same internal beat (topic sentence, two
+  pieces of evidence, implication sentence)
+- excessive symmetry in consecutive sentences or clause pairs
+- over-managed transitions that perform logical connections already
+  visible in the text
+- paragraph endings that restate the opening claim without adding
+  information
+- abstract filler asserting significance without naming the mechanism
+- repeated contrast structures (while X, Y; although X, Y) applied to
+  items that are not genuinely in tension
+- prose that explains what the argument is doing instead of making the
+  argument
+- text that reads optimised rather than authored
+- broad bundles of scholarly capabilities presented as evenly weighted
+  noun phrases, especially beside a triple citation
+- four or more nominalised operations joined by a generic verb such as
+  "connects", "integrates", "supports" or "enables"
+- abstract outcome taxonomies and paired evaluative adjectives used as
+  substitutes for a finding, comparison or measurable research question
+- stock "remains contested", "Yet", and "preserve the reasoning" frames
+  where the literature supports a sharper, more specific claim
+- multiple consecutive sentences whose job is comprehensive coverage
+  rather than a consequential step in the argument
+ 
+If those signals appear, revise the wording to restore natural academic
+variation. Do not smooth problems away — address the structural cause.
+ 
+---
+ 
+## 5. Academic Standards
+ 
+### Claims and evidence
+ 
+Every empirical claim must cite a source or reference a table or figure.
+Do not overstate findings. If a confidence interval is borderline, say
+"borderline" or "marginal" — do not say "approaching significance" (that
+phrase is banned in quantitative research). Report effect sizes, confidence
+intervals, and p-values as they are, without editorial words like
+"remarkable" or "striking."
+ 
+### Limitations
+ 
+State limitations directly. Do not open with "while the study makes
+significant contributions..." — just say what the limitation is and what
+it means for interpretation.
+ 
+### Future directions
+ 
+Be specific. "Future research should use longitudinal designs capturing how
+social presence and trust emerge across conversation turns" is acceptable.
+"Future research could explore these dynamics further" is not.
+ 
+---
+ 
+## 6. Section-Specific Guidance
+ 
+**Abstract:** give the research problem and proposed response, then one
+concrete demonstration result and the main question to be evaluated. Do
+not pack in every operation, failure category and outcome measure.
+ 
+**Introduction:** develop the main research problem through close prior
+work and a source-grounded example where useful. Do not list capabilities
+of three related systems merely to support a grouped citation. State the
+research question or contribution without summarising the workflow.
+ 
+**Theory section:** identify the theoretical problem precisely; distinguish
+description from theoretical intervention; define constructs carefully.
+Compare actual source claims and boundaries instead of enumerating
+adjacent literatures.
+ 
+**Methods:** explain analytic choices directly; keep procedural wording
+precise and defensible. A numbered process is legitimate here if its
+steps are necessary and testable; explain why each consequential
+transition is justified.
+ 
+**Results:** present evidence first, interpret second; do not over-generalise.
+ 
+**Discussion:** develop the explanatory implication of the evidence.
+Do not substitute an evenly weighted catalogue of 'implications' and
+'contributions' for the change in understanding.
+ 
+**Conclusion:** brief; no new argument; state the main implication directly.
+ 
+---
+ 
+## 7. Formatting Rules
+ 
+- No em-dashes. Use commas or parentheses.
+- No bullet points in manuscript prose.
+- Hypothesis statements use blockquote formatting: > **H1a.** ...
+- Table references: "Table X presents..." or "as shown in Table X" or
+  "(see Table X)."
+- Figure references: "Fig. 1" or "Figure 1" depending on journal style.
+- Numbers: spell out one through nine in prose; use numerals for 10 and
+  above, for all statistical values, and for values with units.
+- Percentages: use % symbol with numeral (e.g., 58.4%), not "percent" in
+  results sections.
+- *p*-values: italic *p*, no leading zero (*p* < .001, not *p* < 0.001).
+- Confidence intervals: 95% CI [lower, upper].
+- British English punctuation: commas and full stops outside quotation
+  marks unless part of the quoted material.
+ 
+### Acronym rule — hard requirement
+ 
+Every acronym must be written in full on first use, followed immediately
+by the abbreviation in parentheses. After the first use, the abbreviation
+alone is acceptable throughout the rest of the manuscript. This rule applies
+without exception to all acronyms, including technical and well-known ones.
+Examples of correct first use:
+ 
+- Large Language Model (LLM)
+- Natural Language Generation (NLG)
+- Social Presence Index (SPI)
+- Ten-Item Personality Inventory (TIPI)
+- Linguistic Inquiry and Word Count (LIWC)
+- SHapley Additive exPlanations (SHAP)
+- Dempster-Shafer Theory (DST)
+- Retrieval-Augmented Generation (RAG)
+- Explainable Artificial Intelligence (XAI)
+- Human-Computer Interaction (HCI)
+- Natural Language Processing (NLP)
+- Dialogue State Tracking (DST)
+- Knowledge Graph (KG)
+ 
+Do not assume any acronym is universally known. This includes acronyms in
+abstracts — if the abstract uses an acronym, define it there, and then
+define it again at first use in the body, because abstract and body are
+read independently.
+ 
+---
+ 
+## 8. Revision Priority
+ 
+When revising user text, apply in this order:
+ 
+1. contribution coherence
+2. conceptual precision
+3. evidence alignment
+4. structural clarity
+5. machinic writing reduction
+6. sentence-level refinement
+ 
+---
+ 
+## 9. Pre-Output Checklist
+
+Before line editing, identify the paragraph's actual scholarly claim,
+the citation or evidence supporting it, and why the claim is needed here.
+Check the word budget before adding an illustration or an extra citation.
+When a sentence is flagged, repair its argumentative architecture rather
+than swapping synonyms or artificially varying sentence length.
+
+ 
+Before finalising any text, scan for:
+ 
+1. Any word or phrase from the banned list in Section 3.
+2. Any "not only... but also" or "it is not just... it is..." construction.
+3. Any three-item rhetorical list that could be written as prose.
+4. Any synonym cycling where repeating the technical term would be clearer.
+5. Any sentence beginning with "Additionally," "Moreover," or "Furthermore,"
+   that could open with a more specific connector.
+6. Any claim about "broader implications" where the implications are not
+   actually stated.
+7. Any em-dash.
+8. Any copula replacement ("serves as" where "is" works).
+9. Any sentence addressed to the reader as a collaborator rather than
+   written as academic prose.
+10. Any bolded words inside paragraph prose.
+11. Any acronym used without being defined in full at first use.
+12. Any paragraph that ends by restating its opening claim without adding
+    information.
+13. Any passage where every main verb is a hedge and no sentence makes a
+    falsifiable claim.
+14. Any transition phrase used more than once per section.
+15. Does the prose sound authored rather than generated?
+16. Is every major claim proportionate to the evidence?
+17. Does any sentence inventory three broad AI-system capabilities rather
+    than advance one situated claim?
+18. Does any sentence stack four or more abstract research operations
+    without identifying a concrete theoretical judgement?
+19. Does the abstract combine broad failure categories and outcome labels
+    where one observable result or research question would be clearer?
+20. Are generic 'remains contested', 'Yet', 'these concerns', and
+    'preserve the reasoning' transitions standing in for author-specific
+    positions or source-based claims?
+21. Does a grouped citation support a real overarching proposition,
+    without implying that every cited system implements every feature?
+22. Have I kept the manuscript's agreed section word budget?
+23. Does the edited paragraph differ in argumentative movement from
+    adjacent paragraphs where the content warrants that difference?
+24. Have I checked the final revision with machinic-writing-scan,
+    including the coverage-first and abstract-chain signals?

@@ -7,11 +7,12 @@ from xai_as_closure.study1 import Study1Session, FOCUSED_ROUND, LEGACY_FOCUSED_R
 from xai_as_closure.study1_round2_support import validation_cases, check_round2_materials, round2_archive_path
 
 ARCHIVE = PROJECT_ROOT / 'study_CHI/materials_review/archive/pre_reading_trim_2026-11-03/study_CHI'
+CURRENT_MATERIALS = PROJECT_ROOT / 'study_CHI/materials/current'
 
 class TrimTests(unittest.TestCase):
     def test_only_uncited_sections_removed_and_all_kept_clauses_unchanged(self):
         for name, retained in [('job_description.md', 7), ('recruitment_policy.md', 5)]:
-            before, after = _clauses(ARCHIVE/name), _clauses(PROJECT_ROOT/'study_CHI'/name)
+            before, after = _clauses(ARCHIVE/name), _clauses(CURRENT_MATERIALS/name)
             self.assertTrue(after)
             self.assertEqual(after, {k:v for k,v in before.items() if int(k.split('.')[0]) <= retained})
 

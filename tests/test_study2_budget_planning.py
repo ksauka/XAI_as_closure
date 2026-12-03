@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def load(name):
-    path = ROOT / 'analysis/study2' / (name + '.py')
+    path = ROOT / 'analysis/study2/planning' / (name + '.py')
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -21,7 +21,7 @@ class BudgetPlanningTests(unittest.TestCase):
     def setUp(self):
         self.simulator = load('simulate_precision')
         self.compare = load('compare_budget_precision')
-        self.scenario = json.loads((ROOT / 'analysis/study2/scenarios.json').read_text())['scenarios'][1]
+        self.scenario = json.loads((ROOT / 'analysis/study2/planning/scenarios.json').read_text())['scenarios'][1]
 
     def test_profile_endpoint_probabilities_are_preserved_without_warnings(self):
         scenario = dict(self.scenario, profile_disagreement_probabilities=[0,1,0,1,0,1], opportunity_random_intercept_slope=.5)

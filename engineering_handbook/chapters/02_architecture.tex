@@ -1,0 +1,134 @@
+\chapter{Architecture: boundaries before code}
+
+\section{The whole system}
+
+The most important architectural skill is separating responsibilities. This
+project can be understood as the following one-way flow:
+
+\begin{verbatim}
+Markdown/JSON materials
+        |
+        v
+CaseRepository + conditions -----> deterministic decision pipeline
+        |                                      |
+        v                                      v
+pure Study 1/2 state machines ----------> participant-safe response
+        |                                      |
+        +--------------+-----------------------+
+                       v
+                 Streamlit adapter
+                 /      |       \
+                v       v        v
+       local snapshot  event log  custom citation component
+                |
+                v
+       background private-GitHub backup
+                |
+                v
+       flatten / Qualtrics merge / statistical analysis
+
+Browser -> public HTTPS hostname -> Cloudflare Tunnel -> 127.0.0.1:port
+\end{verbatim}
+
+Each arrow is a contract. Materials do not know about Streamlit. The state
+machine does not know how a button is coloured. The renderer does not decide
+whether a candidate is qualified. The remote backup is not allowed to be the
+only durable copy. This structure makes errors local and tests cheap.
+
+\section{Repository tour}
+
+\begin{longtable}{@{}p{0.30\textwidth}p{0.64\textwidth}@{}}
+\toprule
+Location & Responsibility \\
+\midrule
+\endhead
+\file{apps/} & tiny condition-locked Streamlit entry points \\
+\file{src/xai_as_closure/} & domain, application, persistence, and analysis code \\
+\file{study_CHI/materials/current/} & participant-visible role, policy, and CV source material \\
+\file{study_CHI/manifests/} & version and hash assertions for frozen materials \\
+\file{tests/} & unit, integration, and Streamlit journey tests \\
+\file{deploy/} & service map, systemd units, install and release scripts \\
+\file{analysis/} & reproducible exports and statistical analysis \\
+\file{docs/} & operator and reviewer documentation \\
+\file{engineering_handbook/} & this independent-learning textbook \\
+\bottomrule
+\end{longtable}
+
+\section{Domain core and adapter shell}
+
+A \term{domain core} represents the protocol with ordinary Python values and
+functions. An \term{adapter} connects that core to a particular technology:
+Streamlit, the filesystem, GitHub, or Qualtrics. The core should be deterministic
+and testable without a browser or network.
+
+Suppose a user submits a decision. A weak design directly mutates widgets, writes
+a file, calls a remote service, and advances the page inside one large callback.
+A stronger design is:
+
+\begin{lstlisting}[language=Python]
+response = UnaidedResponse(decision=decision, confidence=confidence)
+new_session = submit_unaided(old_session, response, now=clock())
+save_snapshot(new_session)
+render(new_session)
+\end{lstlisting}
+
+The transition function owns the rules. Persistence and rendering observe its
+result. In tests, supply a fixed clock and an in-memory session. This is the
+project's central pattern.
+
+\section{Eight applications, one implementation}
+
+Study~2 has eight cells because explanation presence, delivery style, and
+cognitive forcing are independently manipulated. The source of truth is the
+condition registry in \file{conditions.py}. Each file in \file{apps/} locks one
+condition and calls the common \file{study2_app.run}. A participant cannot switch
+condition using a query parameter.
+
+Why separate entry points instead of one public app with \cmd{?condition=}?
+
+\begin{itemize}
+  \item the launch URL itself is condition-specific;
+  \item accidental or malicious cross-condition changes are rejected;
+  \item deployment and screenshots can be audited cell by cell;
+  \item a condition-specific failure does not require duplicated business logic.
+\end{itemize}
+
+The anti-pattern is eight copied applications. Copies drift: a bug fix reaches
+seven, wording differs unexpectedly, and logging schemas diverge.
+
+\section{Research validity is an engineering requirement}
+
+Ordinary product software optimises flexibility and continuous improvement.
+Controlled-study software also requires constancy. After data collection starts,
+changing a message, model, rule, ordering algorithm, or document can change the
+treatment. Therefore this repository has manifests, release identifiers,
+condition locks, participant-safe projections, and a release audit.
+
+\begin{concept}
+The code has two kinds of correctness. \emph{Software correctness} means the
+program behaves as specified. \emph{experimental correctness} means conditions
+differ only where the design says they differ, and remain stable for every
+participant in a collection wave.
+\end{concept}
+
+\section{Dependency direction}
+
+Dependencies should point inward:
+
+\begin{verbatim}
+UI / GitHub / filesystem -> application workflow -> domain values
+\end{verbatim}
+
+If a domain class imports Streamlit, you cannot test it without the UI runtime.
+If the UI constructs scientific ground truth, presentation code can silently
+change the experiment. If analysis reads raw internal implementation details,
+minor refactoring can break datasets. Stable schemas at boundaries prevent these
+problems.
+
+\begin{practice}
+Draw the architecture from memory. For every arrow, write the data type that
+crosses it and one invariant that should be checked. Then compare your map with
+\file{PROJECT_FILE_GUIDE.md} and the imports in \file{study2_app.py}. Any arrow
+you cannot explain is a focused reading assignment.
+\end{practice}
+

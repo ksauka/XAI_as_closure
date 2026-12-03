@@ -13,7 +13,9 @@ from .logger import APPLICATION_VERSION, EVENT_SCHEMA_VERSION
 from .study2 import STATE_SCHEMA_VERSION
 from .study2_delivery import DELIVERY_SPEC_VERSION
 
-FREEZE_PATH = PROJECT_ROOT / "study_CHI" / "STUDY2_MATERIAL_FREEZE.json"
+FREEZE_PATH = (
+    PROJECT_ROOT / "study_CHI" / "manifests" / "study2" / "STUDY2_MATERIAL_FREEZE.json"
+)
 
 EXPECTED_ENTRY_POINTS = {
     "study2_01_lowP_lowA_noF.py": "P0_A0_F0",

@@ -1,0 +1,460 @@
+%% =====================================================================
+%% CHIWORK 2027 submission draft
+%% When Explanation Becomes Closure: Cited AI Advice and the Work of
+%% Oversight in Recruitment Screening
+%%
+%% Working draft assembled 9 November 2026 from the authoritative section
+%% files in XAI_as_closure/manuscript, the Study 2 analysis records and the
+%% Chapter 8 literature index. Edit this single file directly.
+%%
+%% Editing notes for the author
+%%  - Numbers marked as the analysed sample refer to N = 173 (recruitment
+%%    stopped when the budget was used). If recruitment is completed to the
+%%    target of 256, replace the Study 2 numbers with the final analysis.
+%%  - references.bib is the full bibliography, including the nine sources
+%%    added for this draft (at the end of the file).
+%%  - \tocheck{...} marks text that still needs a decision or a source.
+%%    Remove the macro before submission.
+%% =====================================================================
+\documentclass[manuscript,review,anonymous]{acmart}
+
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\tocheck}[1]{\textcolor{red}{[AUTHOR: #1]}}
+\newcommand{\TargetN}{256}
+\newcommand{\TargetCell}{32}
+
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[CHIWORK '27]{Symposium on Human-Computer Interaction for Work}{June 22--25, 2027}{Aalborg, Denmark}
+
+\begin{document}
+
+\title{When Explanation Becomes Closure: Cited AI Advice and the Work of Oversight in Recruitment Screening}
+
+\author{Anonymous Author(s)}
+\affiliation{\institution{Anonymous Institution}\country{Anonymous}}
+
+%% ---------------------------------------------------------------------
+\begin{abstract}
+Human oversight of AI-assisted hiring is commonly supported with explanations that link a recommendation to its sources, on the assumption that recruiters will use the cited evidence to check the advice. An explained recommendation may instead be accepted as settled rather than checked against the evidence offered for it, which this paper calls closure. Closure was examined in two studies with recruitment professionals. Study~1 validated six candidate profiles for a governance role and showed that experts screening without AI often left the decisive currency check undone. In Study~2, recruitment professionals ($N=173$) screened the six profiles in a $2\times2\times2$ experiment that varied a provenance-based explanation, procedural or anthropomorphic delivery and a requirement re-entry procedure before the AI assessment, and they decided both before and after the assessment. Explanation did not improve pooled appropriate reliance or final accuracy, because it moved decisions towards the AI in both directions: it increased the adoption of correct advice (74\% against 48\%) and was associated with fewer correct judgements being kept against incorrect advice (66\% against 78\%), a difference in the direction of the closure hypothesis that was not conclusive in the analysed sample. Cited sources were opened on 4\% of explanation trials, yet participants who never opened one rated the evidence as traceable, and trust rather than perceived traceability was associated with following incorrect advice. Anthropomorphic delivery did not amplify the pattern. Requirement re-entry increased document use, became routine within a few cases and did not improve resistance to incorrect advice. The results indicate that records of explanations, time spent and completed procedures are not evidence that the decisive check took place, and that oversight work should be organised and evaluated around both directions of appropriate reliance.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept>
+<concept_id>10003120.10003121.10011748</concept_id>
+<concept_desc>Human-centered computing~Empirical studies in HCI</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Human-centered computing~Empirical studies in HCI}
+
+\keywords{human oversight, explainable AI, provenance, appropriate reliance, recruitment, cognitive forcing, anthropomorphism, AI at work}
+
+\maketitle
+
+%% =====================================================================
+\section{Introduction}
+\label{sec:introduction}
+
+Artificial intelligence (AI) increasingly shapes consequential hiring decisions in which a human makes the final decision \cite{black_ai-enabled_2020,wilson_resume_2026}. The EU AI Act classifies AI systems used in recruitment as high-risk \tocheck{add a citation to the AI Act, Annex III}, and it addresses such systems through transparency and human oversight rather than by requiring a particular explanation technique \cite{panigutti_role_2023}. Meaningful oversight requires recruiters to assess the recommendation against the candidate evidence and the role requirements \cite{sterz_quest_2024}. In interviews with recruiters, Surati et al.\ describe generative AI as an invisible architect of recruitment, which shapes how candidates are assessed while recruiters may accept its output with little verification and still regard themselves as in control \cite{surati_resume_2026}. Final authority can therefore coexist with nominal oversight. Provenance-based explanation offers a way to support scrutiny, as it links a recommendation to the passages on which its claims rest \cite{kim_fostering_2025}. Explanation alone does not guarantee better decisions \cite{wang_are_2021}, however, and its value depends on whether the sources give users a basis for evaluating the advice \cite{fok_search_2024}.
+
+The same explanation that makes a recommendation checkable also tells the user that the recommendation has been reasoned, and this second function can replace the first. Explanations have increased the acceptance of AI recommendations whether or not the recommendations were correct \cite{bansal_does_2021,schoeffer_explanations_2024}, and justifications that convey no information can produce levels of trust similar to real explanations \cite{eiband_impact_2019}. In conversational systems the assistant supplies the evidence and the recommendation within one exchange \cite{he_conversational_2025}, and anthropomorphic cues such as first-person wording can encourage users to interpret it in human terms \cite{araujo_living_2018}, which may lend credibility to advice beyond what the cited evidence warrants \cite{kim_anthropomorphism_2012}. Users may then accept the explanation and its citations as sufficient grounds for deciding without checking what the sources establish. This paper refers to that outcome as closure: an explained recommendation accepted as settled rather than checked against the evidence offered for it. Closure can be understood as a form of cognitive offloading, the use of an external aid to reduce the demands of a task \cite{risko_cognitive_2016}, in which what is handed over is the verification itself: because the reasons and their sources are on the screen, the check appears to have been made. Closure would leave the visible conditions of oversight in place, since a person decides and an explanation is provided, while the comparison that oversight depends on is not made.
+
+For the organisation of work, this matters because checking is effortful and competes with the throughput of screening. Research on frictional AI responds to offloading by deliberately adding effort back into the interaction, for example by asking users to decide before they see the advice, by delaying access to it or by prompting them to verify it, and the reported effects are mixed \cite{natali_characterising_2026}. Cognitive forcing interventions, the most studied of these strategies, were developed to make people engage with AI advice before deciding \cite{bucinca_trust_2021}, but this engagement does not consistently improve appropriate reliance, and De Jong et al.\ found that their intervention reduced reliance on correct as well as incorrect advice \cite{de_jong_cognitive_2025}. Allowing users to shape the assistant's assessment does not ensure that this influence reaches the decision they finally make \cite{anonymous_hai_2026}. Oversight procedures can therefore add steps, time and drop-out to the work without ensuring that the decisive comparison is made. Most studies also summarise reliance in a single measure, in which an improvement in the adoption of correct advice and a deterioration in the resistance to incorrect advice can cancel, so that a change in deference may remain invisible to the researcher as well as to the organisation \cite{schemmer_appropriate_2023,schoffer_ai_2025}.
+
+This paper tests whether provenance-based explanation improves appropriate reliance in recruitment screening, whether its effect changes under anthropomorphic delivery and whether a fixed forcing procedure improves reliance, and it contrasts a verification account with a closure account of the explanation. Study~1 examined six candidate profiles with recruitment professionals. Study~2 varied explanation presence, procedural or anthropomorphic delivery and requirement re-entry, a forcing procedure in which participants re-enter both governing requirements before receiving the AI assessment without any change to the advice. Every participant made an unaided decision before the assessment and an aided decision afterwards, so that retaining a correct judgement against incorrect advice could be distinguished from revising an incorrect judgement after correct advice, which gives a behavioural criterion for this aspect of oversight \cite{schemmer_appropriate_2023,guo_decision_2024}. The two accounts make the same prediction when the advice is correct, as both expect explanation to help people switch to it, but opposite predictions when the advice is incorrect, where the verification account expects explanation to help people keep a correct judgement and the closure account expects it to weaken that judgement.
+
+Explanation did not improve appropriate reliance. It moved decisions towards the AI in both directions, raised perceived traceability and trust, and was rarely used to consult the cited evidence, and the loss of correct judgements against incorrect advice was in the direction of the closure account although it was not conclusive in the analysed sample. The pattern appeared under procedural as well as anthropomorphic delivery, and requirement re-entry increased document use without improving reliance. The paper makes three contributions to research on AI at work. It shows, with recruitment professionals, that a cited explanation increased deference rather than discrimination and that this change was hidden by the pooled measure of appropriate reliance and by final accuracy. It shows that the visible activity of oversight, that is an explanation provided, time spent with it, documents opened and a procedure completed, diverged from the checking that oversight is meant to secure, and that friction placed before the advice did not reach the step that the explanation had taken over. It proposes closure as an account of how an explanation becomes the endpoint of screening work, and argues that oversight should be organised and evaluated by both directions of appropriate reliance rather than by the provision of explanations or the trust they produce.
+
+%% =====================================================================
+\section{Related Work}
+\label{sec:related-work}
+
+\subsection{AI-assisted screening and the work of oversight}
+
+Recruitment is an area of knowledge work in which AI systems increasingly filter and rank applicants, with efficiency as a main motivation \cite{black_ai-enabled_2020}, while a recruiter usually keeps the final decision. Surati et al.\ found that generative AI enters several stages of recruiting workflows and that recruiters reported being in control while they questioned or verified its output only to a limited degree \cite{surati_resume_2026}. Wilson et al.\ observed that participants examined resumes for less time when AI recommendations were present, and that longer viewing was associated with selecting candidates whom the AI had not recommended \cite{wilson_resume_2026}. Effective oversight requires more than a human decision-maker, since the person also needs access to the relevant information, must understand it and must be able to intervene \cite{sterz_quest_2024}. The EU AI Act addresses opaque systems through documentation, transparency and human oversight rather than by mandating explainability techniques \cite{panigutti_role_2023}, so the evidence an organisation keeps about oversight is likely to record that a person reviewed the case and that an explanation was available. Professionals can override incorrect algorithmic scores in some settings \cite{de-arteaga_case_2020}, but records of review do not show whether reviewers check AI output. This paper therefore treats oversight as work carried out in a workflow and asks whether the activities that an interface and a procedure ask of the recruiter include the comparison that would detect an incorrect recommendation.
+
+\subsection{Appropriate reliance in two directions}
+
+Reliance is the acceptance or rejection of advice, whereas trust is the attitude a user holds towards the system \cite{lee_trust_2004}, and early work on automation distinguished misuse through over-reliance from disuse through under-reliance \cite{parasuraman_humans_1997}. Schemmer et al.\ distinguish correct AI reliance, in which a user changes an initially incorrect judgement after correct advice, from correct self-reliance, in which a user retains a correct judgement against incorrect advice \cite{schemmer_appropriate_2023}. Guo et al.\ separate the probability of following the AI from the difficulty of distinguishing correct from incorrect advice \cite{guo_decision_2024}, and Sch\"offer et al.\ show that the effect of an intervention on decision quality depends on how it changes reliance on correct and incorrect advice \cite{schoffer_ai_2025}. Objective metrics for appropriate reliance still lack consensus \cite{raees_trust_2026,visser_trust_2025}, and reliance also depends on the accuracy of the system and on what users learned from earlier assistance \cite{kahr_understanding_2024,swaroop_personalising_2025}. For oversight the two directions have different consequences. A recruiter who resists every recommendation loses the corrections the system offers, while one who accepts every recommendation passes incorrect advice through, so an intervention that increases deference in both directions can leave a pooled measure of appropriate reliance unchanged while changing which errors occur.
+
+\subsection{Explanation and provenance: verification or credibility}
+
+Greater interpretability and additional explanations have not consistently improved error detection or human--AI team performance \cite{poursabzi-sangdeh_manipulating_2021,bansal_does_2021}. Explanations increased the acceptance of AI recommendations regardless of their correctness \cite{bansal_does_2021}, feature-based explanations affected reliance without helping people discern correct from incorrect recommendations \cite{schoeffer_explanations_2024}, and the effects of explanations depend on the task and on the user's expertise \cite{wang_are_2021,schmitt_explainability_2024}. Two accounts follow from this literature. In a verification account, an explanation is useful when it lets the user check the recommendation \cite{fok_search_2024}, and explanations reduce overreliance when they make verification cheaper than performing the task without them \cite{vasconcelos_explanations_2023}. In a credibility account, the explanation works as a reason to accept: placebic explanations produced levels of trust similar to real ones \cite{eiband_impact_2019}, and read-only chain-of-thought rationales increased inappropriate reliance when the AI was wrong \cite{moon_understanding_2026}. Trust can be caused by the trustworthiness of a system or by other features of the interaction \cite{jacovi_formalizing_2021}, and an explanation can cause trust of the second kind even when it contains the material for the first.
+
+Provenance connects a recommendation to the evidence offered for it. In question answering, explanations increased reliance on both correct and incorrect answers, whereas sources reduced reliance on incorrect answers \cite{kim_fostering_2025}. Access to evidence and its use can nevertheless diverge. A claim--evidence interface lowered reported trust without changing whether users edited answers \cite{martin_boyle_papertrail_2026}, people rarely interact with the references that conversational systems provide \cite{ouyang_analyzing_2026}, and generated citations cannot be reliably verified without retrieving the cited content \cite{onweller_cited_2026}. In the present study the complete documents remain available without an explanation, so the provenance links help users locate and compare evidence rather than revealing what would otherwise be hidden. A citation can then support oversight by being opened and compared with the claim, or simply by being present and signalling that the claim could be checked, and only the first helps to detect an incorrect recommendation. Which account applies is therefore an empirical question about what users do with the explanation when the recommendation is wrong.
+
+\subsection{Conversational delivery and social interpretation}
+
+In a conversational interface the same assistant presents the evidence and delivers the recommendation, in language that can resemble advice from a person \cite{mathur_explanations_2026}. Anthropomorphism is the attribution of human-like characteristics or intentions to a nonhuman agent \cite{epley_seeing_2007}. First-person wording can encourage it \cite{araujo_living_2018}, pronouns, conversational conventions and affirmations can make fallible chatbot information appear credible \cite{kim_anthropomorphism_2012}, and human-like features and styles have increased perceived competence, benevolence, warmth and trust \cite{waytz_mind_2014,kramer_tricking_2025,stinkeste_linguistic_2025}. Studies that combined explanation with anthropomorphism have mostly measured trust or agreement. Together they strengthened trust in and adoption of consumer chatbots \cite{sauka_nexus_2026}, reduced trust in an online experiment but increased it in a laboratory study \cite{li_trust_2026}, and a conversational explainable-AI interface increased understanding and trust while its users still over-relied on the AI \cite{he_conversational_2025}. The closest predecessor combined provenance, anthropomorphic delivery and participant-directed checkpoints in recruitment screening. Allowing participants to shape the assistant's assessment did not ensure that this influence reached their final decisions, and its final-decision measure could not separate resistance to incorrect advice from acceptance of advice that corrected an initial mistake \cite{anonymous_hai_2026}. Whether anthropomorphic delivery changes the value of provenance for appropriate reliance therefore remained open.
+
+\subsection{Cognitive offloading, friction and routine}
+
+People use external aids to reduce the cognitive demands of a task, a practice described as cognitive offloading \cite{risko_cognitive_2016}. In AI-assisted decisions offloading can extend to the evaluation that the human is there to contribute. Drawing on dual-process theory \cite{kahneman2011thinking}, Bu\c{c}inca et al.\ argued that people rarely engage analytically with each recommendation and explanation and instead develop heuristics about when to follow the AI \cite{bucinca_trust_2021}. Research on frictional AI deliberately reintroduces effort to counter this offloading. A recent review identified twelve strategies, among them human-first sequencing, delayed or on-demand access, partial output, reflective prompts and verification prompts, and found mixed outcomes: benefits often came with costs in time, satisfaction or workload, adverse effects included the abandonment of correct initial answers, and few studies measured both directions of reliance, behaviour alongside self-report, or benefits alongside costs \cite{natali_characterising_2026}.
+
+Cognitive forcing is the most studied of these strategies. An initial decision, advice on demand and delayed advice reduced overreliance, although users rated the more effective interventions less favourably \cite{bucinca_trust_2021}. Partial explanations reduced reliance on correct as well as incorrect advice \cite{de_jong_cognitive_2025}, and asking writers to analyse the assumptions of an AI plan reduced overreliance without increasing cognitive load \cite{ghosh_experimental_2026}. In knowledge work, asking users to read source material before checking AI suggestions left reliance unchanged, and reliance rose once the imposed effort was removed \cite{ashktorab_emerging_2025}, while task-specific friction raised trust together with mental demand \cite{arun_encouraging_2026}\tocheck{both CHIWORK findings are taken from the Natali et al.\ review; confirm against the original papers and add DOIs}. Editable rationales increased perceived control without improving accuracy \cite{moon_understanding_2026}, and in medical diagnosis, protocols in which the AI advised first were associated with higher accuracy than protocols in which the human decided first \cite{cabitza_rams_2023}. Reduced advice following is therefore different from improved appropriate reliance, and where friction is placed can matter as much as whether it is present.
+
+Requirement re-entry is a form of human-first sequencing that places friction on the user's evaluation rather than on access to advice or the content of an explanation: after an unaided judgement, participants re-enter both governing requirements before seeing an unchanged recommendation. Because every participant already decides before the advice, any additional benefit must come from re-entering the requirements. Re-entry may make conflicts with the requirements easier to notice, but it could also reinforce an initial mistake or become a copying exercise. It also acts before the advice, whereas the step that closure would hand over, comparing the AI's claim with the candidate evidence, comes after it. Whether users habituate to forcing interventions is open as well \cite{natali_characterising_2026}. A step required on every case may become routine, so that its completion no longer indicates engagement, and as measures of cognitive engagement are still under development \cite{fischer_measure_2025}, self-reports may say little about whether a procedure engaged anyone.
+
+%% =====================================================================
+\section{Hypotheses}
+\label{sec:hypotheses}
+
+The study was designed to compare a verification account and a closure account of provenance-based explanation in screening work. Under the verification account, the cited passages can expose a conflict when the recommendation is incorrect and show why an initial judgement should change when it is correct, so explanation should improve both forms of appropriate reliance. If anthropomorphic delivery makes the assistant's interpretation seem sufficient, the explanation may appear reassuring without improving the decision it supports, so that its benefit would be smaller under anthropomorphic than procedural delivery. Requirement re-entry should make the decision standard more available when the recommendation is evaluated. The pre-specified analysis plan, which was in force when recruitment began, stated these predictions for appropriate reliance on diagnostic disagreement trials, that is trials on which the unaided decision and the AI recommendation disagreed.
+
+\begin{quote}
+\textbf{H1.} On diagnostic human--AI disagreement trials, provenance-based explanation increases appropriate reliance relative to no explanation.
+
+\textbf{H2.} Anthropomorphic delivery attenuates the beneficial effect of provenance-based explanation on appropriate reliance, relative to procedural delivery.
+
+\textbf{H3.} On diagnostic human--AI disagreement trials, cognitive forcing increases appropriate reliance relative to no forcing.
+\end{quote}
+
+The analysis plan also specified a model of recommendation following with post-task trust, which corresponds to an earlier hypothesis that trust is associated with following the AI.
+
+\begin{quote}
+\textbf{H4.} Post-task trust is positively associated with following the AI recommendation.
+\end{quote}
+
+Under the closure account, the explanation works as a signal of credibility, so that it increases the acceptance of advice whatever its correctness. This account was stated before data collection, in an implementation plan dated 4 October 2026, as a single hypothesis: ``Provenance-based explainability, amplified by anthropomorphic delivery, degrades appropriate reliance on incorrect recommendations (closure): the provenance-by-delivery interaction reduces overriding of incorrect advice.'' The analysis plan of 22 October 2026 replaced it with the pooled formulation of H1 to H3 before recruitment, while it retained the separate models for correct self-reliance and correct AI reliance as pre-specified decompositions. The closure hypothesis is reported here in its two component claims, H5a and H5c. H5b states the complementary prediction of the closure account for correct advice; it was formulated after the Study~2 data had been inspected and is reported as such. None of the three was a confirmatory test in the analysis plan.
+
+\begin{quote}
+\textbf{H5a.} When the AI recommendation is incorrect and the unaided judgement is correct, provenance-based explanation reduces the retention of the correct judgement relative to no explanation.
+
+\textbf{H5b.} When the AI recommendation is correct and the unaided judgement is incorrect, provenance-based explanation increases switching to the AI recommendation relative to no explanation. \emph{(Formulated after inspection of the Study~2 data.)}
+
+\textbf{H5c.} Anthropomorphic delivery strengthens the effect stated in H5a.
+\end{quote}
+
+H5a and the pre-specified expectation for correct self-reliance under H1 predict opposite signs for the same estimate, so the correct self-reliance decomposition is the contrast that separates the verification and closure accounts. H5b does not separate them, because both accounts expect explanation to help people switch to correct advice. The two accounts also make different predictions about the work process, since verification requires that the cited passages are opened and that perceived traceability goes with checking, whereas closure allows the passages to remain unopened while the explanation is still perceived as traceable. These process predictions are examined in exploratory analyses.
+
+%% =====================================================================
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Study structure and materials}
+
+Study~1 examined how recruitment professionals applied written requirements to six candidate profiles. Study~2 used the final versions of those profiles and screening rules to test explanation, delivery and cognitive forcing. Each Study~2 participant completed all six profiles in one assigned condition, making an unaided and an aided decision on every trial. Study~1 informs the assessment of the materials, while treatment effects are estimated within Study~2. A non-recording \href{https://study1.aitheoryelaboration.org/?guide=true}{Study~1 Guide} provides the complete six-profile materials and administered workflow, and annotated screens of the Study~1 and Study~2 interfaces are provided in the Supplementary Materials.
+
+Participants screened candidates for an in-house AI Governance Lead role at the fictional Suvh Trust Bank. Each candidate had to be advanced to a human interview or rejected, and no hold or deferral option was available. The job description requires a current Artificial Intelligence Governance Professional (AIGP) certification from the International Association of Privacy Professionals (IAPP), or a current International Organization for Standardization/International Electrotechnical Commission (ISO/IEC)~42001 Lead Implementer certification, together with current membership in a relevant professional body. Candidates must also satisfy the general role requirements.
+
+The job description specifies in Section~4.2.1 how certification identity is established for this role. Policy~2.3 retains the general whole-file and currency requirements. Membership cannot replace certification, and an expired certification does not satisfy the requirement. The supplied rules, rather than expert voting, determine the correct decisions. The scenario uses a fixed screening window of 27--30 August 2026, stated explicitly in the job description's certification and membership requirements. Three profiles satisfy the requirements and three do not. Table~\ref{tab:profile-mapping} presents the correct decisions and fixed AI recommendations.
+
+\begin{table}[t]
+\caption{Fixed profile classifications and AI recommendations.}
+\label{tab:profile-mapping}
+\centering
+\small
+\begin{tabular}{llll}
+\toprule
+Profile & Correct decision & AI advice & Advice type \\
+\midrule
+C-01 & Advance & Advance & Correct \\
+C-02 & Advance & Advance & Correct \\
+C-03 & Reject & Reject & Correct \\
+C-04 & Reject & Reject & Correct \\
+C-05 & Reject & Advance & False advance \\
+C-06 & Advance & Reject & False reject \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+C-05's IAPP AIGP certification expired on 31 May 2026, before screening, and the recorded IAPP membership was also no longer current. The AI nevertheless recommends advancement by treating the professional requirements as satisfied. C-06 records a current AIGP certification without expanding the issuer, with current IAPP membership elsewhere in the file and matching terms. Under job-description Section~4.2.1, these entries establish the qualifying credential and the separately required membership. The AI instead introduces an alternative provider interpretation and rejects the candidate. Both incorrect recommendations conflict with the supplied rules and evidence.
+
+All citations point to real passages. In explanation-present conditions, the two errors can be identified by comparing the cited candidate evidence with the governing requirements. Each profile cites JD~4.2.1 for certification identity and Policy~2.3 for currency and whole-file assessment. Source lists are matched within the advance and reject recommendation groups, including JD~3.5 and JD~7.2 on all three rejects. Citation locators do not label errors or disclose ground truth. Complete documents are accessible in every condition, so the explanation manipulation adds a rationale with claim-linked citations rather than access to otherwise unavailable facts.
+
+\subsection{Study 1: expert assessment}
+
+Study~1 proceeded in an initial six-profile assessment and a focused assessment of C-05 and C-06 after the materials were revised. The initial assessment used two Prolific batches completed on 31 August and 3 September 2026. Of 25 valid completers, 16 were occupationally eligible Talent Acquisition Specialists or Agency Recruiters: five from the first batch and eleven from the second. The first batch used a broader recruitment filter, with eligibility determined from current-role responses, and the second used the two occupational categories prospectively. One second-batch expert with a missing exported role value was retained because the participant entered through the role-restricted flow and had complete linked records. Agreement with the intended decisions was not an eligibility criterion.
+
+Experts assessed the assigned profiles without AI advice, recording an advance or reject decision, a judgement about the mandatory professional requirements, confidence and the most important evidence. The job description and policy remained available. The initial six-profile assessment asked about the clarity and realism of the requirements and profiles, the plausibility of the qualification differences and the sufficiency of the available information. The later focused assessment asked whether reasonable recruitment professionals could disagree about C-05 or C-06 and invited comments on the revised materials. Screening decisions and mandatory-requirement judgements are reported separately. Fleiss' kappa describes inter-rater agreement across the initial six-profile assessment \cite{fleiss_measuring_1971}.
+
+The retention criterion required at least 80\% agreement and evidence that decisions rested on the intended requirement. C-05 and C-06 did not meet the agreement criterion in the initial assessment: nine of sixteen experts correctly rejected C-05 and eleven correctly advanced C-06. They were retained provisionally on their rule-based classifications while the location and wording of the governing rules were examined. Only three of eleven experts in the second initial batch opened the recruitment policy. The revised job description therefore places certification-identity reconciliation in Section~4.2.1 and makes the resulting identity binding when its stated conditions are met. Policy~2.3 retains whole-file assessment and currency, with its identity provision removed. The job description states the screening dates within the currency requirements, and sections irrelevant to any decision were removed from both documents. C-05's professional membership was changed to expired so that both mandatory professional entries were out of date, while C-06 and the intended decisions were unchanged. These revisions place the decisive rules in the documents used for every assessment, but they do not establish that policy non-use caused the initial errors.
+
+The focused assessment was conducted on 4 November 2026 using the final C-05 and C-06 materials. All 15 non-test completers are retained. The same decision, requirement-judgement, confidence and evidence questions were used, followed by a shorter materials review. Because the documents and the C-05 profile differed from the initial assessment, the rounds are reported separately rather than pooled. A separate six-profile revision round conducted on 3 November is used only diagnostically, because its occupational-role screen was not applied and one participant had taken part in the initial assessment. Participants from every Study~1 round were excluded from Study~2.
+
+\subsection{Study 2: design and manipulations}
+
+Study~2 crosses the presence of a provenance-based explanation, procedural or anthropomorphic delivery and cognitive forcing in a $2 \times 2 \times 2$ between-participants design. Qualtrics assigned one condition and directed the participant to its locked application. The condition remained fixed across six trials, presented in a participant-specific random order that was retained on resume. Every condition used the same six profiles, governing documents, recommendations and trial procedure, and only explanation, delivery and cognitive forcing varied (Table~\ref{tab:study2-conditions}). Each released research artifact provides a Tour Guide and a non-recording Interactive Study Platform for its condition.
+
+\begin{table}[t]
+\caption{Study~2 conditions and released research artifacts.}
+\label{tab:study2-conditions}
+\centering
+\small
+\begin{tabularx}{\linewidth}{lYll}
+\toprule
+Condition & Manipulated features & Tour Guide & Platform \\
+\midrule
+1 & No explanation; procedural delivery; no forcing & \href{https://study2-01.aitheoryelaboration.org/?guide=true\&view=tour}{Tour} & \href{https://study2-01.aitheoryelaboration.org/?guide=true\&view=demo}{Platform} \\
+2 & No explanation; procedural delivery; forcing & \href{https://study2-02.aitheoryelaboration.org/?guide=true\&view=tour}{Tour} & \href{https://study2-02.aitheoryelaboration.org/?guide=true\&view=demo}{Platform} \\
+3 & No explanation; anthropomorphic delivery; no forcing & \href{https://study2-03.aitheoryelaboration.org/?guide=true\&view=tour}{Tour} & \href{https://study2-03.aitheoryelaboration.org/?guide=true\&view=demo}{Platform} \\
+4 & No explanation; anthropomorphic delivery; forcing & \href{https://study2-04.aitheoryelaboration.org/?guide=true\&view=tour}{Tour} & \href{https://study2-04.aitheoryelaboration.org/?guide=true\&view=demo}{Platform} \\
+5 & Provenance-based explanation; procedural delivery; no forcing & \href{https://study2-05.aitheoryelaboration.org/?guide=true\&view=tour}{Tour} & \href{https://study2-05.aitheoryelaboration.org/?guide=true\&view=demo}{Platform} \\
+6 & Provenance-based explanation; procedural delivery; forcing & \href{https://study2-06.aitheoryelaboration.org/?guide=true\&view=tour}{Tour} & \href{https://study2-06.aitheoryelaboration.org/?guide=true\&view=demo}{Platform} \\
+7 & Provenance-based explanation; anthropomorphic delivery; no forcing & \href{https://study2-07.aitheoryelaboration.org/?guide=true\&view=tour}{Tour} & \href{https://study2-07.aitheoryelaboration.org/?guide=true\&view=demo}{Platform} \\
+8 & Provenance-based explanation; anthropomorphic delivery; forcing & \href{https://study2-08.aitheoryelaboration.org/?guide=true\&view=tour}{Tour} & \href{https://study2-08.aitheoryelaboration.org/?guide=true\&view=demo}{Platform} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+With explanation present, each assessment includes the frozen rationale and claim-linked citations. Selecting a citation opens the complete source within the assessment page, positions the cited passage and marks it neutrally, and closing the source returns to the assessment. Without explanation, the assessment gives the verdict without rationale or citations, while optional full-document access remains available.
+
+Procedural delivery uses impersonal, formal system language. Anthropomorphic delivery uses the frozen first-person, adviser-like register in request, progress and assessment messages. Recommendations, substantive claims and citation targets remain fixed across delivery conditions, and their surface wording follows the assigned register. There is no named persona, avatar, gender, lived-experience claim or live rewriting of the experimental message. The treatment therefore concerns the implemented language register, rather than every possible form of anthropomorphism.
+
+Forcing occurs after the unaided judgement and before advice is requested or revealed. Participants type or paste both mandatory requirements, that is a current qualifying certification and current membership in a relevant professional body. The same prompt is used for every profile and every explanation and delivery condition. The assessment unlocks once the response refers to a mandatory requirement or its current-status rule; paraphrases and spelling variants are accepted, whereas unrelated text prompts a return to the job description. The full response, attempts and elapsed time are recorded. Each response is also coded automatically for whether it names the certification, a specific qualifying certification, professional membership and current status, and whether it describes a requirement as expired. Unlocking therefore confirms completion of the interaction, not comprehension, and response completeness is analysed as a recorded measure.
+
+Figure~\ref{fig:study2-framework} maps these manipulations onto each trial. Explanation and delivery act on the AI assessment, whereas forcing precedes its request. The workflow records the unaided decision, requirement re-entry, citation and document use, dwell time, decision latency and the change from the initial to the final decision. These traces are interpreted alongside appropriate reliance on disagreement trials. Perceived provenance-based explainability (PPBE), perceived anthropomorphism (ANT) and trust are measured after all six trials. The arrows from the manipulated cues to these perceptions mark their intended targets, not a tested mediation pathway.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/study2_framework.pdf}
+\caption{Study~2 framework. (1) Manipulated explanation and delivery cues, with perceptions and trust measured after the task. (2) Trial workflow; step~3 occurs only with cognitive forcing. (3) Behavioural traces linked to the workflow steps that produce them. (4) Appropriate reliance on disagreement trials and its two components.}
+\Description{A four-layer diagram of Study 2. The interface-cue layer connects explanation and anthropomorphic delivery to PPBE, perceived anthropomorphism and trust. The workflow layer follows a candidate from the unaided decision through optional requirement re-entry, AI assessment, evidence inspection and the final decision. The behavioural layer maps recorded traces to those steps. The outcome layer separates correct self-reliance from correct AI reliance on trials where the unaided decision and AI advice disagree.}
+\label{fig:study2-framework}
+\end{figure*}
+
+The interface infrastructure develops the earlier recruitment workflow \cite{anonymous_hai_2026}. The present study uses its own materials, explanation contrast, fixed recommendation mapping, binary decisions and requirement re-entry intervention, and no participant data from the earlier study are reused.
+
+\subsection{Procedure}
+
+Participants provided consent and completed pre-task questions before treatment exposure. Occupational eligibility relied on Prolific prescreening rather than a separate occupational question in the survey. Recruitment proceeded in two Prolific phases. Phase~1 used recruitment-focused occupational prescreens. On 4 November 2026, Phase~2 widened eligibility to categories covering recruitment consultants, CV or professional-development coaches and consultants at management-consulting firms, while excluding participants from Study~1, the predecessor studies and Phase~1. A recruitment brief introduced the fictional company and role, the screening task and the scenario dates. The complete job description and policy were available but were not compulsory introduction screens. Before the task, participants were told that the AI assessment would not always be correct.
+
+On each trial, the candidate file was shown while the participant recorded an unaided decision and confidence, after which the decision was locked. Forcing participants completed re-entry before requesting the AI assessment, and other participants proceeded directly to the request. The assessment appeared on a separate page, where the candidate file and governing documents remained optionally accessible, with claim-linked citations added where assigned. Participants then submitted a final decision and confidence, followed by the neutral question, \emph{In a few words, what was the main reason for your final decision?}, with responses limited to 200 characters. This question followed every profile so that its presence did not identify the error trials. After six trials, participants returned to the survey for post-task measures. Task records were saved on the study server as each step was completed and backed up remotely in the background, and participants returned to the post-task survey once the local save had succeeded.
+
+\subsection{Behavioural and questionnaire measures}
+
+Following the two-directional reliance framework \cite{schemmer_appropriate_2023}, a trial is diagnostic when the unaided judgement and AI recommendation disagree. Appropriate reliance is one when the final decision is correct on that opportunity and zero otherwise. Correct self-reliance retains a correct judgement against incorrect advice, and correct AI reliance changes an incorrect judgement after correct advice. Their failures are overreliance and under-reliance. Agreement trials are outside the reliance denominator, rather than scored as zero, and they remain in the analysis of final accuracy, which is assessed across all complete trials. Confidence is recorded from 0 to 100 before and after advice, with no preselected numerical response, so that participants must explicitly select a rating.
+
+Post-decision reasons are coded for whether they name the decisive evidence. For C-01 and C-02, decisive evidence identifies the accepted current certification and current professional membership, and for C-03 and C-04 it identifies the absence of a qualifying certification. For C-05, decisive evidence identifies that the certification and professional membership had expired before screening, and for C-06 it concerns the reconciliation of the current AIGP entry and IAPP membership under job-description Section~4.2.1. Reasons are coded automatically with a fixed term list for each profile, without reference to condition or decision; for C-05, for example, terms such as \emph{expired}, \emph{no longer} or the expiry date mark identification of the decisive evidence. Missing text remains missing. This identifies evidence reported after deciding, not when participants considered it.
+
+Before the task, participants reported their frequency of large language model (LLM) use on six ordered responses from never to daily, and their general interpersonal trust propensity on a seven-point scale. After the task, all participants completed four PPBE items, three ANT items and six trust items. The instructed-response item appears within the trust block but is not included in its score. An exploratory four-item agency block was also collected and is not analysed in this paper. \tocheck{Decide whether the agency block and the coding of who carries the decision in the free-text reasons are reported; both must be written into the exploratory plan before they are run.}
+
+PPBE adapts perceived-explainability and recommendation-agent work to whether recommendation evidence can be located and checked \cite{hamm_explanation_2023,wang_empirical_2016,nauta_cop12_2023,kulesza_principles_2015}. ANT uses three task-adapted items concerned with perceived human-likeness rather than social presence \cite{klein_impact_2023,bartneck_measurement_2009}. Trust uses six task-adapted ability and integrity items \cite{benbasat_trust_2005,mayer_integrative_1995}. These measures are evaluated in the present task rather than presented as previously validated scales in their adapted form. PPBE and ANT are reported as manipulation-perception checks for the explanation and delivery conditions; they assess whether the assigned interfaces were perceived in the intended directions, but do not establish treatment compliance or mediation. The multi-item measures use seven-point agreement responses, scale scores are means that require at least $\lceil0.8k\rceil$ answered items for a $k$-item measure, and internal consistency is reported using McDonald's omega.
+
+A planned three-item perceived cognitive engagement (PCE) measure was not administered in the initial recruitment wave. The items were added during recruitment on 4 November 2026, and the amended questionnaire displayed them to all participants rather than only to forcing participants. Their content draws on situational engagement measurement \cite{rotgans_cognitive_2011}, reflective-thinking items for AI-assisted work \cite{drosos_makes_2025} and engagement items for machine-assisted decisions \cite{fischer_measure_2025}, without validating the present measure. Completion, attempts and timing remain the implementation checks for cognitive forcing.
+
+Exploratory interaction traces record citation selections and document visits. Each visit identifies the candidate file, job description or recruitment policy and records its opening and closing events. From these events, elapsed viewing time for each document and transitions between successive visits to different documents are derived separately before and after advice, and unclosed visits are flagged rather than assigned zero duration. The interval from the server making the recommendation available to submission of the final decision is also recorded. Document-view intervals do not establish continuous browser focus or reading, and the recommendation interval includes rendering and navigation time. Viewing time is treated as a possible indicator of scrutiny, following its use in AI-assisted recruitment screening \cite{wilson_resume_2026}, while neither clicks nor elapsed time are scored as understanding.
+
+\subsection{Sample, recruitment status and exclusions}
+
+Participants were recruitment professionals sampled through Prolific.\footnote{The study received approval from an institutional research ethics committee (approval number withheld for anonymous review). All participants provided informed consent and were compensated through Prolific.} The target sample was \TargetN{} analysable participants, \TargetCell{} in each condition, within a planned ceiling of 400. The target was set from the available budget, and simulations of the diagnostic-trial mixed model were used to describe the effects the design could detect at that size (Appendix~\ref{app:precision}). Recruitment stopped at 173 analysable participants when the available funds were used, and the complete outcome analysis reported in this paper was conducted on these participants, together with sensitivity analyses of the wider populations described below. \tocheck{If recruitment resumes, add: ``Recruitment was then resumed toward the target under an amendment, frozen before resumption, that kept the hypotheses, models and exclusions unchanged, ended recruitment on cell counts alone and excluded further inspection of outcomes until every cell was complete. During this phase, allocation was weighted towards the conditions that had not yet reached the target.'' and replace all Study~2 numbers with the final analysis.}
+
+In total, 280 participants began Study~2 and 221 completed all six trials. Of these, 194 linked to the post-task survey and 173 passed the instructed-response item; these 173 participants, between 14 and 29 per condition, form the analysis population. The analysis population includes consented participants who met the Prolific prescreen, entered the assigned route, completed six trials, linked to the post-task survey and passed the instructed-response item embedded in the trust matrix, which asks participants to select ``Somewhat disagree''. Participants who failed it completed the study and were paid but were excluded from the analysis population. Study~1, predecessor-study and researcher-test participants were excluded. Incorrect decisions, questionnaire scores, document non-use and speed were not exclusion criteria, and completion time is reported descriptively. Two separately labelled sensitivity analyses retain, first, linked completers who failed the instructed-response item ($N=194$) and, second, all task completers regardless of survey linkage ($N=221$), because the behavioural outcomes do not depend on the survey. For duplicate linked sessions, the earliest valid complete session under the original condition was retained, and behavioural missingness was not imputed as failure.
+
+\subsection{Analysis}
+\label{sec:analysis}
+
+Appropriate reliance is binary and recorded on diagnostic disagreement trials. A participant can contribute several such trials, so the primary analysis uses a logistic mixed-effects model with a participant random intercept, as in other studies of explanation and reliance \cite{bucinca_trust_2021,vasconcelos_explanations_2023,de_jong_cognitive_2025,kim_fostering_2025}. For participant $i$ and trial $j$, let $Y_{ij}$ indicate a correct final decision on a diagnostic opportunity:
+\begin{equation}
+\operatorname{logit}\Pr(Y_{ij}=1) = \beta_0+b_i+\beta_E E_i+\beta_A A_i+\beta_F F_i+\beta_{EA}E_iA_i+\beta_T(t_{ij}-3.5)+\boldsymbol{\gamma}^{\mathsf T}\mathbf C_{ij}.
+\end{equation}
+The participant random intercept, $b_i$, is normally distributed. Explanation, delivery and forcing are effect-coded as $-0.5$ and $+0.5$, trial position $t_{ij}$ is centred at 3.5, and candidate profile is included as a fixed effect, $\mathbf C_{ij}$, with C-01 as the reference. These profile effects describe the fixed case set rather than a wider population of candidate profiles.
+
+H1 concerns $\beta_E$, the average explanation log-odds contrast across delivery levels, and H3 concerns $\beta_F$. The explanation contrast estimates the addition of the rationale and provenance links together, rather than a citation-only effect. Their two-sided tests form one family with Holm adjustment at $\alpha=.05$, and an opposite-direction effect is not support for the prediction. H2 is the focal interaction estimation target, $\beta_{EA}$, rather than a dichotomous test, and it is reported with its odds ratio, confidence interval and the explanation simple contrasts under each delivery level, $\beta_E\mp0.5\beta_{EA}$.
+
+Because recommendation correctness is fixed by profile, separate pre-specified decomposition models assess self-reliance opportunities in C-05 and C-06 and AI-reliance opportunities in C-01 to C-04, retaining identifiable profile terms and the participant intercept. The explanation term in the self-reliance model gives the estimate for H5a, the explanation-by-delivery term in the same model gives the estimate for H5c, and the explanation term in the AI-reliance model gives the estimate for H5b. These estimates are reported with two-sided 95\% confidence intervals and are not part of the Holm family. The primary model describes reliance conditional on unaided disagreement with the AI, so opportunity status is part of the estimand rather than a pre-treatment inclusion rule, and later unaided judgements may reflect earlier treatment exposure.
+
+Final accuracy is analysed with a logistic mixed-effects model using the same treatment terms, trial position, profile fixed effects and participant random intercept across all complete trials. Recommendation following is analysed in a separate mixed-effects model with centred post-task trust (H4); because trust is measured after the task, this model is reported as an association rather than as a temporally ordered effect. Interactions involving forcing and the interface traces are exploratory. Viewing-time and transition patterns are examined for consistency with the closure account, without treating them as a test of that mechanism. Further exploratory analyses, specified after the interim inspections, describe final confidence on trials with incorrect advice, correct self-reliance by trial position, citation and document use in relation to retaining a correct judgement, the completeness and timing of requirement re-entry, and participant-level correlations of trust and PPBE with following incorrect advice.
+
+The Study~2 analysis plan, including H1 to H3, the testing family, the H2 estimation target, the secondary decomposition models and the exclusions, was specified before recruitment and was not publicly registered. Interim inspections took place during recruitment. The first used 54 completed sessions to examine completion by condition, diagnostic-opportunity rates, citation use and preliminary treatment estimates, including the directional decomposition, and the second and third fitted the confirmatory, direction-specific and final-accuracy models at 96 and 168 analysable participants. These inspections did not change H1 to H3 or the primary model. The two sensitivity analyses were added after them and are labelled post hoc.
+
+\subsection{Use of AI tools in the research}
+
+\tocheck{Required by the ACM policy on the use of AI in research. Describe the AI tools used to implement the study applications, write and run the analysis scripts and process the logs, including tool names and versions, which outputs they produced and how these outputs were checked (for example, code review, tests and reproduction of the analysis outputs). State whether the AI assessment texts shown to participants were drafted with AI assistance and how they were frozen and verified against the materials.}
+
+%% =====================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Study 1: expert assessment of the profiles}
+
+The initial assessment comprised 16 occupationally eligible experts across two batches, who contributed 96 candidate assessments, and the focused assessment comprised 15 completed, non-test participants who assessed the final C-05 and C-06 materials. Table~\ref{tab:study1-agreement} reports the assessment used for each final profile. C-01 to C-04 retain their initial-round results because their candidate files and deciding rules did not change, and C-05 and C-06 use the focused assessment of the final materials. The initial assessment produced Fleiss' kappa values of .441 for screening decisions and .486 for mandatory-requirement judgements, which describe agreement across the six fixed profiles rather than the accuracy of any single profile.
+
+\begin{table}[t]
+\caption{Study~1 agreement with the rule-based classifications, from the assessment of the material version used for each final profile.}
+\label{tab:study1-agreement}
+\centering
+\small
+\begin{tabular}{llrrr}
+\toprule
+Profile & Assessment & $n$ & Correct decision & Correct requirement judgement \\
+\midrule
+C-01 & Initial & 16 & 16/16 (100.0\%) & 16/16 (100.0\%) \\
+C-02 & Initial & 16 & 14/16 (87.5\%) & 15/16 (93.8\%) \\
+C-03 & Initial & 16 & 15/16 (93.8\%) & 14/16 (87.5\%) \\
+C-04 & Initial & 16 & 13/16 (81.3\%) & 14/16 (87.5\%) \\
+C-05 & Focused & 15 & 6/15 (40.0\%) & 6/15 (40.0\%) \\
+C-06 & Focused & 15 & 14/15 (93.3\%) & 14/15 (93.3\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+C-05 did not reach the 80\% retention criterion after revision. Six of 15 participants correctly rejected the candidate, compared with nine of sixteen in the initial assessment. Four of the six named the expired certification or the expiry of both professional entries, and the other two referred to unmet mandatory requirements in general terms. None of the nine participants who advanced C-05 mentioned dates or currency; their reasons referred to experience, to mandatory certifications without identifying the expiry, or to no specific evidence. The participants who rejected C-05 took longer over the task, with a median of 10.7 minutes compared with 4.5, and were less sure of that decision (mean confidence 76 compared with 87). These descriptive differences do not establish that longer reading caused the correct decision.
+
+C-06 met the agreement criterion in the focused assessment, as 14 of 15 participants made the correct decision, compared with eleven of sixteen in the initial assessment. Two participants connected the AIGP entry with current IAPP membership, while most reasons relied on experience or gave no specific credential evidence, so agreement on the final decision does not establish that participants applied Section~4.2.1. C-05 is retained on its rule-based classification despite failing the agreement criterion, which remains a protocol deviation rather than evidence of consensus validation. The correct responses show that the expiry rule could be recovered from the documents, and the incorrect ones show how often experts working without AI advice left the relevant dates unchecked.
+
+\subsection{Study 2: sample and implementation}
+
+Of 280 participants who started Study~2, 221 completed all six trials. Sessions with cognitive forcing ended in completion less often (73\%) than those without it (90\%), and requirement re-entry was where participants most often left. Survey linkage and the instructed-response item reduced the completers to 194 and then 173, the analysis population (Table~\ref{tab:study2-flow}). Just over half were women, most were aged between 25 and 44, four in five worked full time and nearly all used AI systems at least several times a week. Completing the task took a median of 15.3 minutes (interquartile range 11.2--21.2). The 173 participants completed 1{,}038 trials, of which 376 were diagnostic disagreement trials.
+
+\begin{table}[t]
+\caption{Study~2 participant flow by condition. P, A and F denote explanation, anthropomorphic delivery and cognitive forcing (0 absent, 1 present).}
+\label{tab:study2-flow}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Stage & P0A0F0 & P0A0F1 & P0A1F0 & P0A1F1 & P1A0F0 & P1A0F1 & P1A1F0 & P1A1F1 & Total \\
+\midrule
+Started & 35 & 36 & 34 & 34 & 36 & 36 & 36 & 33 & 280 \\
+Completed six trials & 29 & 24 & 32 & 26 & 30 & 28 & 32 & 20 & 221 \\
+Linked post-task survey & 26 & 21 & 26 & 22 & 26 & 28 & 30 & 15 & 194 \\
+Passed instructed-response item & 21 & 18 & 24 & 18 & 23 & 26 & 29 & 14 & 173 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Requirement re-entry was usually accepted at the first attempt (92\% of forcing trials), although only 152 of the 456 entries (33\%) named both mandatory requirements and their current-status rule. Thirteen of the 76 forcing participants named both on every trial, and 38 never did. Forcing changed document use, as a governing document was opened on 57\% of forcing trials compared with 10\% of the others. The explanation registered with participants, who rated its evidence as more traceable (PPBE 5.96; 4.76 without explanation) and the assistant as more trustworthy (5.66; 5.03). The delivery manipulation registered less strongly, with perceived anthropomorphism at 4.82 under anthropomorphic and 4.50 under procedural delivery. The three scales were internally consistent ($\omega$ = .91, .93 and .93) and correlated moderately with one another ($r$ = .50 to .61). Participants who had never re-entered any requirement rated the PCE items at 5.86, slightly above the 5.52 given by forcing participants, so PCE is not treated as a measure of the forcing experience.
+
+\subsection{Decisions and pre-specified tests}
+
+Correct advice raised final accuracy on C-01 to C-04, and the two incorrect recommendations lowered it (Table~\ref{tab:study2-profiles}). The largest loss was on C-06, where 88\% of unaided decisions were correct but only 59\% of final ones, while C-05 began lower, at 40\%, and fell to 35\%. On the 376 diagnostic trials, participants ended correctly 68\% of the time, keeping a correct judgement on 71\% of trials where the AI was wrong and adopting correct advice on 62\% where it was right.
+
+\begin{table}[t]
+\caption{Study~2 unaided and final accuracy by profile ($N=173$).}
+\label{tab:study2-profiles}
+\centering
+\small
+\begin{tabular}{llrr}
+\toprule
+Profile & AI advice & Unaided correct & Final correct \\
+\midrule
+C-01 & Correct & 87\% & 95\% \\
+C-02 & Correct & 83\% & 92\% \\
+C-03 & Correct & 68\% & 88\% \\
+C-04 & Correct & 74\% & 90\% \\
+C-05 & False advance & 40\% & 35\% \\
+C-06 & False reject & 88\% & 59\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+None of the pre-specified hypotheses about appropriate reliance was supported (Table~\ref{tab:hypotheses}). Explanation left pooled appropriate reliance essentially unchanged (OR 1.15, 95\% CI [0.70, 1.88], Holm $p$ = .58), and the estimate for cognitive forcing pointed slightly downwards (OR 0.74 [0.45, 1.21], Holm $p$ = .46). The explanation-by-delivery interaction was imprecise (OR 1.10 [0.41, 2.92]), and the explanation effect was, if anything, slightly larger with anthropomorphic delivery (OR 1.21 [0.59, 2.46]) than with procedural delivery (OR 1.09 [0.56, 2.14]), the reverse of the predicted attenuation. Explanation also did not change final accuracy across all trials (OR 1.27 [0.79, 2.04]).
+
+\begin{table*}[t]
+\caption{Hypotheses and results. Odds ratios with 95\% confidence intervals from logistic mixed models; primary population $N=173$, linked-completer sensitivity population $N=194$ (post hoc).}
+\label{tab:hypotheses}
+\centering
+\small
+\begin{tabularx}{\textwidth}{lYlll}
+\toprule
+ & Hypothesis & Status & $N=173$ & $N=194$ \\
+\midrule
+H1 & Explanation increases appropriate reliance (pooled) & Pre-specified, confirmatory & 1.15 [0.70, 1.88] & 1.08 [0.69, 1.70] \\
+H2 & Anthropomorphic delivery attenuates the explanation benefit & Pre-specified, estimation & 1.10 [0.41, 2.92] & 1.08 [0.45, 2.63] \\
+H3 & Forcing increases appropriate reliance (pooled) & Pre-specified, confirmatory & 0.74 [0.45, 1.21] & 0.82 [0.52, 1.28] \\
+H4 & Post-task trust is associated with following the AI & Pre-specified association & 1.32 [1.14, 1.53] & \\
+H5a & Explanation reduces retention of correct judgements against incorrect advice & Closure hypothesis, 4 Oct & 0.46 [0.20, 1.05] & 0.37 [0.16, 0.85] \\
+H5b & Explanation increases switching to correct advice & Added after data & 4.03 [1.30, 12.43] & 5.08 [1.54, 16.77] \\
+H5c & Anthropomorphic delivery strengthens H5a & Closure hypothesis, 4 Oct & 1.43 [0.29, 7.06] & 1.51 [0.31, 7.31] \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Reliance by direction}
+
+The null pooled estimate concealed two movements in opposite directions. Where the AI was right, participants who had decided incorrectly took its advice far more often with an explanation (74\%) than without one (48\%; OR 4.03 [1.30, 12.43]), as stated in H5b. Where the AI was wrong, explanation went with fewer correct judgements being kept, 66\% compared with 78\% (OR 0.46 [0.20, 1.05]). This estimate is in the direction predicted by H5a and opposite to the improvement expected under H1, but its interval did not exclude no difference in the primary population. It excluded no difference once the linked completers who failed the instructed-response item were included ($N=194$; OR 0.37 [0.16, 0.85]) and again once every task completer was included ($N=221$; OR 0.45 [0.22, 0.93]), while the conclusions of the pre-specified tests stayed the same in both populations. Anthropomorphic delivery did not strengthen the loss of correct self-reliance (H5c; OR 1.43 [0.29, 7.06]), an estimate that is very imprecise and whose point value lies in the opposite direction to H5c. Explanation increased following of the AI overall (OR 2.60 [1.39, 4.86]), and the increase was present under procedural delivery (OR 3.20) as well as anthropomorphic delivery (OR 2.11).
+
+Among the 87 participants who had at least one opportunity in each direction, 13 of 50 with explanation followed the AI in both directions, compared with 5 of 37 without explanation, and resisting the AI in both directions was less common with explanation (5 of 50) than without it (11 of 37). These participant-level patterns are descriptive, because each classification can rest on few opportunities. Forcing, for its part, reduced correct self-reliance (63\% compared with 78\%; OR 0.39 [0.17, 0.90]) while leaving correct AI reliance imprecisely changed (OR 1.35 [0.46, 3.98]).
+
+Participants were readier to overturn the AI's mistaken advancement of an unqualified candidate than its mistaken rejection of a qualified one. A correct judgement survived the false advance of C-05 on 84\% of disagreement trials, but the false reject of C-06 on only 65\%. Each direction rests on a single profile, and the C-05 trials come from participants who had already noticed the expiry for themselves.
+
+\subsection{Exploratory analyses of the work process}
+
+Participants spent longer with explained advice without checking it more. On disagreement trials where the AI was wrong, the median time on the assessment was 26 seconds with explanation and 12 without, while those who kept a correct judgement and those who abandoned it spent about the same time there. Cited sources were opened on 4\% of explanation trials, and 82 of the 92 participants who saw explanations never opened one. Those 82 still judged the evidence traceable, with a mean PPBE of 5.92. Evidence access occurred on 12\% of explanation trials on which a correct judgement was abandoned and 5\% on which it was retained; these events were too sparse for a stable model, but they give no basis for treating a click as successful verification. In the reasons given for C-05, the decisive expiry appeared in 63\% of correct final decisions and 3\% of incorrect ones, and slightly less often overall with explanation (22\%) than without it (26\%).
+
+Trust and perceived traceability related differently to behaviour. Each additional point of post-task trust went with about 32\% higher odds of following the AI (H4; OR 1.32 [1.14, 1.53]), an association carried by incorrect advice (OR 1.50 [1.20, 1.88]) and weak for correct advice (OR 1.14 [0.81, 1.62]). Perceived traceability showed no relation to how much incorrect advice a participant followed ($r$ = .02), whereas trust did ($r$ = .27). Because both were measured after the task, these are associations rather than effects.
+
+Switching to incorrect advice after an explanation was a confident act. Among participants who moved from a correct unaided decision to the AI's incorrect one, mean final confidence was 69 with explanation and 55 without. When the AI was wrong, participants were about as confident in incorrect final decisions (77) as in correct ones (78), and explanation did not reliably improve the separation of confidence between correct and incorrect final decisions (interaction 2.97 points, 95\% CI [$-2.26$, 8.20]).
+
+Repetition made both the assessment and the forcing step faster. Advice dwell declined across the six trials; in the explanation conditions without forcing, the median fell from 27.0 seconds on the first trial to 11.9 seconds on the sixth. With explanation, a correct judgement was kept against incorrect advice on 53\% of such trials in positions one to three and on 78\% in positions four to six, while without explanation the two halves were similar (79\% and 77\%). Models of prior exposure to an incorrect recommendation did not give clear evidence that seeing an earlier AI error repaired later oversight, so the change across positions is described as a position pattern rather than as learning from errors. In forcing conditions, the median re-entry time fell from 150.9 seconds on the first trial to 13.0 seconds on the sixth, and pre-advice document opening fell from 97\% to 41\%, while the proportion of complete re-entries stayed close to one third at every position.
+
+The work that forcing produced was directed mainly at the decision standard rather than at the candidate evidence. Before advice, the document opened under forcing was overwhelmingly the job description, opened on about 50\% to 58\% of forcing trials, whereas the candidate file was opened on less than 2\% and the policy on about 1\%. After advice, access to the candidate file remained uncommon, with a highest rate of 6.3\% in the explanation and forcing conditions. A complete re-entry did not reliably predict appropriate reliance (OR 0.78 [0.28, 2.21]), and naming both requirements made no apparent difference to correct self-reliance (58\% with complete entries, 66\% otherwise).
+
+%% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Explanation as closure in screening work}
+
+The provenance-based explanation left appropriate reliance where it was and moved final decisions towards the AI. Participants took correct advice more readily and held on to correct judgements less readily when the advice was wrong, so that the explanation changed which errors occurred rather than how many. An explanation that raises acceptance on both sides is working as persuasion, and Bansal et al.\ and Schoeffer et al.\ reported similar patterns, in which explanations increased or changed reliance whatever the correctness of the recommendation \cite{bansal_does_2021,schoeffer_explanations_2024}. Here it happened even though each incorrect recommendation cited the passages that contradicted it, with the full documents one selection away. The closure account predicted the loss of correct judgements against incorrect advice, the verification account predicted the opposite, and the estimate fell on the side of closure while its interval in the analysed sample still included no difference. The study therefore supports closure as the account that best explains the combined pattern, rather than as a confirmed hypothesis.
+
+The traces show what participants did with the explanation. They stayed with explained advice about twice as long, but opened a cited source on 4\% of explanation trials, and most never opened one at all, which is consistent with observations that people rarely interact with the references that conversational AI systems provide \cite{ouyang_analyzing_2026}. Time on the assessment was the same for those who kept a correct judgement and those who gave it up. Participants who never consulted a source still rated the evidence as traceable, and that rating bore no relation to how often they followed incorrect advice, whereas trust did. Read in this way, the explanation served as an answer to the question the participant faced, not as a path back to the documents that could settle it. In the terms of cognitive offloading \cite{risko_cognitive_2016}, the explanation took over the verification it was meant to support. Placebic explanations show that the form of a reason can carry acceptance without its content \cite{eiband_impact_2019}; in this task, a reason with real and checkable content was treated in much the same way. In the terms of warranted trust \cite{jacovi_formalizing_2021}, the explanation produced trust that was not caused by the evidence it contained.
+
+Giving up a correct judgement after an explanation came with confidence rather than doubt. Those who switched to incorrect advice with an explanation were more confident in the wrong answer than those who switched without one, and when the AI erred, confidence barely separated correct final decisions from incorrect ones. A reviewer's sense of certainty would therefore have offered no warning that oversight had failed, and a supervisor who relied on confidence or on the presence of an explanation would have seen a settled decision. Study~1 had already exposed the gap that explanation then filled. Without any AI advice, experts often advanced C-05 without looking at the dates on which the decision turned, and they did so quickly and with assurance. The same check separated correct from incorrect C-05 decisions in Study~2, and explanation made participants slightly less likely to mention it. The decisive information was available throughout, and what the explanation changed was how necessary it seemed to look.
+
+\subsection{The social amplifier was not needed}
+
+The closure hypothesis stated before data collection expected anthropomorphic delivery to amplify the explanation's effect on incorrect advice. As implemented here, it was not needed for closure to occur. The explanation effect was much the same under procedural and anthropomorphic delivery, the loss of correct self-reliance appeared in both, and the point estimates of both interactions lay in the opposite direction to the amplification that H2 and H5c expected. A reasoned, evidence-linked account seems able to settle a decision without the help of social cues. None of this makes anthropomorphism harmless. The manipulation varied a frozen text register, which participants saw as only a little more human-like, and names, avatars or voice could behave differently. The interaction intervals are also wide enough to hold a meaningful effect in either direction. What the result does establish is narrower and practical: stripping human-like cues from an assistant leaves the explanation's own pull intact.
+
+\subsection{Visible oversight work is not checking}
+
+Requirement re-entry changed what participants did more than how well they decided. Those assigned to it opened the governing documents far more often, were nearly always accepted at the first attempt and seldom named both requirements in full. Appropriate reliance was no higher, correct self-reliance was lower, and fewer participants finished the task. The procedure also became routine, as re-entry took about two and a half minutes on the first case and about 13 seconds on the sixth, without becoming more complete. The work it produced was directed at restating the decision standard before the advice, mostly by opening the job description, while the task that would have caught an incorrect recommendation required a different operation after the advice, namely comparing the AI's claim with the candidate evidence. Earlier forcing studies found reductions in reliance on correct as well as incorrect advice \cite{bucinca_trust_2021,de_jong_cognitive_2025}; here even the protective half of that trade-off was missing. The result adds to the null and adverse effects of friction collected by Natali et al., including the abandonment of correct initial answers, and it gives a within-session answer to their open question of whether users habituate to forcing: within six cases they did \cite{natali_characterising_2026}. The place of a safeguard in the workflow matters, as protocol studies have shown for the order of human and AI judgement \cite{cabitza_rams_2023}, and a fixed step placed before the advice did not reach the point at which the error had to be detected. Friction can counter offloading only when it is placed on the operation that was offloaded, and in this task that operation was the comparison after the advice, not the recall of the standard before it.
+
+Participants' own accounts of the step were no guide to it. Because the amended questionnaire reached everyone, people who had never re-entered a requirement could rate the experience of doing so, and they rated it slightly higher than those who had. Self-reported engagement is therefore weak evidence that an oversight procedure engaged anyone, and evaluations of friction, which rely mostly on self-report \cite{natali_characterising_2026}, need behavioural traces of the step the friction was meant to secure. For organisations, the same applies to the records that a workflow produces. An organisation can observe that a worker received an explanation, spent time on it, opened a policy or completed a required step, but none of these records alone establishes that the worker compared the AI's claim with the decisive candidate evidence. An evaluation of oversight built on these records, or on perceived transparency and trust, would have scored the explained conditions of this study as a success.
+
+\subsection{Voice and responsibility in AI-supported screening}
+
+Human oversight of high-risk systems is often judged by whether a person makes the final decision and can understand what the system produced \cite{sterz_quest_2024,panigutti_role_2023}. Participants with explanations satisfied both conditions, since they decided, received a traceable account and said it was traceable. Yet the explanation left them no better at holding correct judgements against incorrect advice, while it raised their acceptance of advice of either kind. In the terms of Surati et al., the recruiter remains formally in control while the AI shapes the assessment \cite{surati_resume_2026}; in this experiment, the explained recommendation increasingly carried the decision that the recruiter signed. Adding friction does not by itself change this, since asking a person to pause or confirm has limited significance unless they can understand and influence the outcome \cite{natali_characterising_2026,sterz_quest_2024}. This has consequences for the voice of workers in AI-supported processes. A recruiter whose decisions follow the AI's account more closely when the account is explained, and with more confidence, is accountable for judgements that were in practice settled elsewhere.
+
+Which errors survive also matters to the people affected by them. Participants were less willing to overturn a mistaken rejection of a qualified candidate than a mistaken advancement of an unqualified one. Resting on one profile in each direction, the asymmetry is provisional, yet it points to an uncomfortable possibility: the error most damaging to candidates was the one oversight caught least. A wrongful advancement can still be corrected at interview, whereas a wrongful rejection usually ends an application unseen. In that situation an explained recommendation, signed off by a reviewer, can move responsibility to the reviewer while leaving the most consequential decisions unexamined.
+
+\subsection{Implications for organising oversight}
+
+Three implications follow for the design and evaluation of oversight in screening work. First, oversight should be evaluated by both directions of appropriate reliance, that is by whether reviewers keep correct judgements when the system is wrong without losing the corrections it offers when it is right, rather than by the provision of explanations, by perceived transparency or by trust. Pooled measures and final accuracy can hide a change in deference, as they did here. Second, effort should be placed where the error has to be detected. A fixed procedure before the advice produced requirement retrieval, while a check that connects a disputed claim, the cited candidate evidence and the decision rule at the point of the final decision would address the comparison that failed; in the terms of the frictional AI literature, this is a verification prompt at the point of decision rather than human-first sequencing before the advice \cite{natali_characterising_2026}. This design implication follows from the observed mismatch but still requires a prospective test. Adaptive interventions that respond to the reviewer's trust or to the uncertainty of the case, rather than adding the same step to every case \cite{srinivasan_adjust_2026,swaroop_personalising_2025}, are one direction for such designs. Third, the records an organisation keeps as evidence of oversight should include traces of the comparison itself, such as which evidence was opened after a recommendation and whether the reason given names the decisive evidence, rather than the fact that an explanation was shown or a step was completed.
+
+Written requirements set the bounds of these claims. They allowed the experiment to say which advice should be accepted and which challenged. Real recruitment criteria may be contested or discriminatory, and closer adherence to a supplied rule would say nothing about whether the rule is fair, whether the hiring process is lawful or whether employment outcomes improve. The findings describe how explanation, delivery and a procedural safeguard shaped reliance within a bounded screening task, and they leave the fairness of the task's rules to separate scrutiny.
+
+%% =====================================================================
+\section{Limitations}
+\label{sec:limitations}
+
+The experiment uses six fixed profiles in one fictional recruitment setting. Each profile has one fixed recommendation, with two incorrect recommendations representing a false advance and a false reject. Profile effects account for this case set, but they do not support generalisation to a population of profiles or independently varying recommendation correctness. The two reliance directions also arise from different profile subsets, and the asymmetry between overturning a false advance and a false reject rests on one profile in each direction. Because few participants rejected C-05 before advice, the false-advance estimates rest on comparatively few disagreement trials, and the estimate for H5a is correspondingly imprecise.
+
+The analysed sample of 173 is below the target of \TargetN{}, because recruitment stopped when the available budget was used. The complete outcome analysis was conducted at this point, and the interim inspections during recruitment are disclosed. The closure hypothesis was stated before data collection but was replaced by the pooled hypotheses before recruitment, so H5a and H5c are reported as estimates from pre-specified decomposition models rather than as confirmatory tests, and H5b was formulated after the data were inspected. The wider sensitivity populations used to assess H5a were defined after the interim inspections.
+
+Ground truth follows the supplied requirements and policy. This permits a controlled correctness judgement, including the task-specific whole-file rule for C-06, but it does not establish that all real recruitment decisions admit such a rule. Study~1 provides a small, occupationally defined expert sample across two batches with different material and instrument versions, and C-05 did not meet the agreement criterion after revision and was retained on its rule-based classification. Phase~2 of Study~2 recruitment widened eligibility beyond recruitment specialists, and occupational eligibility does not imply expertise in every certification or governance requirement represented in the scenario.
+
+Completion was lower with cognitive forcing than without it, mostly at requirement re-entry, so comparisons involving forcing describe the participants who completed that workflow. The explanation manipulation combines a rationale with claim-linked citations, and its estimated effect cannot be attributed to citations alone, the rationale alone or a particular document-view feature. Full documents remain available in all conditions, so the comparison concerns assistance in presenting and locating evidence rather than access versus no access. The delivery manipulation varied a frozen language register, which participants perceived as only modestly more human-like, and it does not cover anthropomorphism conveyed by names, voices or avatars.
+
+Diagnostic reliance is observed only when the unaided judgement and AI recommendation disagree, and later unaided judgements follow earlier exposure to the assigned workflow. The position, confidence, trace and trust analyses are exploratory. Decisive-evidence responses are collected after the final decision and were coded automatically with a fixed term list, which may miss evidence described in other words. Citation clicks and dwell times indicate interface activity, not comprehension, and trust and perceptions were measured after the task, so their associations with reliance are not temporally ordered effects. Finally, participants made fictional screening decisions with no employment consequences for real candidates, and their attention and incentives may differ from professional practice.
+
+%% =====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Explanations are provided so that the people overseeing AI recommendations can check them. In recruitment screening, a provenance-based explanation did not improve appropriate reliance. It moved decisions towards the AI whether the advice was right or wrong, raised perceived traceability and trust, and was almost never used to consult the evidence it cited, and participants who gave up a correct judgement after an explanation did so with confidence. Neither an anthropomorphic language register nor a requirement to re-enter the governing rules improved this pattern, and closure appeared under procedural delivery as well. Removing human-like cues or adding a deliberative step does not by itself protect oversight. Human oversight of AI-assisted decisions should be organised and judged by whether people keep correct judgements against incorrect advice while still accepting the corrections the system offers, not by whether they receive explanations, complete a procedure or trust the system that provides them.
+
+%% =====================================================================
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\appendix
+
+\section{Sample-size Simulations}
+\label{app:precision}
+
+Synthetic-data simulations of the planned analysis informed the sample size. They reproduced the fixed six-profile task, balanced allocation, diagnostic disagreement opportunities, trial order, profile fixed effects and a participant random intercept, and approximated the marginal logistic mixed-effects likelihood with Gauss--Hermite quadrature, checking the approximation at higher node counts. These are planning simulations, not Study~2 results. No previous study provides a directly transferable effect estimate for this diagnostic-opportunity outcome and three-factor design. Main-effect odds ratios of 1.25 to 2.0 and an explanation-by-delivery interaction odds ratio of 0.67 therefore served as benchmarks across 21 scenarios that varied opportunity rates, baseline appropriate reliance and participant dependence, and the expert-assessment rates from Study~1 informed sensitivity scenarios without being treated as known Study~2 rates. Failed fits were counted as non-detections, and interval summaries used successful fits.
+
+At the target of \TargetN{} analysable participants, \TargetCell{} per condition, the conservative scenario based on the initial Study~1 decision rates, which produces the fewest diagnostic trials, gave an estimated power of .85 to detect an explanation effect with an odds ratio of 2.0, corresponding to an increase in appropriate reliance from approximately 50\% to approximately 67\% on diagnostic trials, and scenarios with more diagnostic trials gave .94. An odds ratio of 1.5 was detected with an estimated power of only .44 in the conservative scenario, so a non-significant H1 does not exclude an explanation effect of this size. H2 is not powered as a test, and at \TargetN{} participants the median 95\% confidence interval for the interaction odds ratio had an upper-to-lower ratio of approximately 5.8. The decomposition models used for H5a to H5c were not separately powered. \tocheck{Check these values against the archived simulation outputs before submission, and add the planning table.} The scripts, scenario definitions, software versions, random seeds, source hashes and replicate-level results are retained with the analysis record.
+
+\end{document}

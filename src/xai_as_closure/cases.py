@@ -14,7 +14,7 @@ from typing import Any
 from .study2_delivery import DeliveryCard, delivery_card, delivery_claims
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-MATERIAL_ROOT = PROJECT_ROOT / "study_CHI"
+MATERIAL_ROOT = PROJECT_ROOT / "study_CHI" / "materials" / "current"
 CASE_SET_PATH = MATERIAL_ROOT / "six_profiles_case_set.json"
 ROLE_PATH = MATERIAL_ROOT / "job_description.md"
 POLICY_PATH = MATERIAL_ROOT / "recruitment_policy.md"

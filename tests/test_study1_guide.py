@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class Study1GuideTests(unittest.TestCase):
     def test_guide_documents_all_profiles_and_rounds(self) -> None:
-        guide = (ROOT / "study_CHI" / "STUDY1_STUDY_GUIDE.md").read_text(
+        guide = (ROOT / "study_CHI" / "docs" / "study1" / "STUDY1_STUDY_GUIDE.md").read_text(
             encoding="utf-8"
         )
         self.assertIn("all six profiles", guide)

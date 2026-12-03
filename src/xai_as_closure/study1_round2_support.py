@@ -13,11 +13,11 @@ from .study1 import (
     instrument_version,
 )
 
-ROUND2_FREEZE = PROJECT_ROOT / 'study_CHI/STUDY1_ROUND2_MATERIALS.json'
+ROUND2_FREEZE = PROJECT_ROOT / 'study_CHI/manifests/study1/STUDY1_ROUND2_MATERIALS.json'
 
 
 ARCHIVED_ROUND2_CASES = PROJECT_ROOT / 'study_CHI/materials_review/archive/pre_c05_dual_expiry_2026-11-03/study_CHI/six_profiles_case_set.json'
-FOCUSED_FREEZE = PROJECT_ROOT / 'study_CHI/STUDY1_FOCUSED_MATERIALS.json'
+FOCUSED_FREEZE = PROJECT_ROOT / 'study_CHI/manifests/study1/STUDY1_FOCUSED_MATERIALS.json'
 
 
 def validation_cases(validation_round: str) -> CaseRepository:

@@ -18,12 +18,21 @@ PID = "5f8e3c2a1b9d4e6f7a8b9c0d"
 def completion_page_while_github_fails():
     from unittest.mock import patch
 
+    import streamlit as st
+
     from xai_as_closure import study2_app
 
     class Session:
-        state = {"prolific_pid": "5f8e3c2a1b9d4e6f7a8b9c0d", "session_id": "abc123",
-                 "condition_id": "P1_A1_F1"}
+        def __init__(self):
+            self.state = {
+                "prolific_pid": "5f8e3c2a1b9d4e6f7a8b9c0d",
+                "session_id": "abc123",
+                "condition_id": "P1_A1_F1",
+            }
 
+    st.session_state["return_raw"] = (
+        "https://uva.fra1.qualtrics.com/jfe/form/SV_test?stage=post"
+    )
     with patch.object(study2_app, "_sync_github", return_value=False):
         study2_app._complete(Session())
 
@@ -43,6 +52,10 @@ class CompletionPageTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertTrue(any("complete" in s.value for s in app.success))
         self.assertFalse(any("Saving your responses" in i.value for i in app.info))
+        return_button = app.get("link_button")[0]
+        self.assertEqual(return_button.proto.label, "Return to survey")
+        self.assertIn("stage=post", return_button.proto.url)
+        self.assertIn("done=1", return_button.proto.url)
 
 
 class RateLimitTests(unittest.TestCase):

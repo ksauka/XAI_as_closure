@@ -78,7 +78,7 @@ def render_guide_navigation(active: str) -> None:
 def render_study2_guide(condition_id: str) -> None:
     """Render the public guide without initialising or saving a study session."""
     root = Path(__file__).resolve().parents[2]
-    guide_path = root / "study_CHI" / "STUDY2_STUDY_GUIDE.md"
+    guide_path = root / "study_CHI" / "docs" / "study2" / "STUDY2_STUDY_GUIDE.md"
     markdown = guide_path.read_text(encoding="utf-8")
     if markdown.startswith("# Study Guide"):
         markdown = markdown.removeprefix("# Study Guide").lstrip()

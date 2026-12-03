@@ -124,8 +124,8 @@ class DuplicateRuleTests(unittest.TestCase):
 
         sessions = [
             record('abandoned', '2026-11-03T10:00:00'),
-            record('second', '2026-11-03T10:30:00', '2026-11-03T11:30:00'),
-            record('first', '2026-11-03T10:10:00', '2026-11-03T11:00:00'),
+            record('second', '2026-11-03T10:30:00', '2026-11-03T11:00:00'),
+            record('first', '2026-11-03T10:10:00', '2026-11-03T11:30:00'),
             record('only-started', '2026-11-03T09:00:00', pid='other'),
             record('later-started', '2026-11-03T09:30:00', pid='other'),
         ]

@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the XAI Cloudflare tunnel every two minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=2min
+Unit=xai-study-health.service
+
+[Install]
+WantedBy=timers.target

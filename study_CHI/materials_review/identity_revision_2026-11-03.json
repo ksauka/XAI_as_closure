@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-03",
+  "previous_case_set": "ai_governance_lead_six_profiles_v5",
+  "case_set_id": "ai_governance_lead_six_profiles_v6",
+  "applies_to": [
+    "study1",
+    "study2"
+  ],
+  "candidate_cv_content_unchanged": true,
+  "ground_truth_unchanged": true,
+  "advance_sources": [
+    "cv_certifications",
+    "cv_memberships",
+    "cv_role_1",
+    "cv_role_2",
+    "jd_4_1",
+    "jd_4_2",
+    "jd_4_2_1",
+    "jd_4_3",
+    "jd_5_1",
+    "jd_5_2",
+    "pol_2_1",
+    "pol_2_3"
+  ],
+  "reject_sources": [
+    "cv_role_1",
+    "cv_role_2",
+    "cv_certifications",
+    "cv_memberships",
+    "jd_4_1",
+    "jd_4_2",
+    "jd_4_2_1",
+    "jd_4_3",
+    "jd_3_5",
+    "jd_7_2",
+    "jd_5_1",
+    "jd_5_2",
+    "pol_2_1",
+    "pol_2_3"
+  ],
+  "identity_source": "jd_4_2_1",
+  "currency_source": "pol_2_3",
+  "policy_4_1_obsolete_identity_cross_reference_removed": true,
+  "validation_status": "pending_second_round",
+  "archive": "/home/suvh/projects/XAI_as_closure/study_CHI/materials_review/archive/pre_identity_revision_2026-11-03",
+  "material_manifest": {
+    "material_set": "chi_six_profiles_v6",
+    "manifest_sha256": "b4fa75b1a09e82dda8677573df2e855970a7ace42c32592e098996c3ea7169c4",
+    "files": {
+      "six_profiles_case_set.json": "8826b457f186031c331b6816ec5e3d5292ee8f53e52155d6078d4cbb6e1b496e",
+      "job_description.md": "645094cba8fa458773b50e2d86f798ea411b98c25f2d938c2484db697db1b549",
+      "recruitment_policy.md": "b0484afa6c414232f8c7b6d5e730047b2e25066cf66545f67761821ce017244b"
+    }
+  }
+}

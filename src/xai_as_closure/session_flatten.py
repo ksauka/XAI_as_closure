@@ -9,12 +9,13 @@ from __future__ import annotations
 import csv
 import json
 from collections.abc import Iterable
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
 from .cases import CaseRepository
 
-ANALYSIS_SCHEMA_VERSION = "study2-analysis-v2"
+ANALYSIS_SCHEMA_VERSION = "study2-analysis-v3"
 
 
 def score_reliance(unaided: str, aided: str, ai: str, truth: str) -> dict[str, Any]:
@@ -85,13 +86,120 @@ def _events(archive: dict[str, Any]) -> list[dict[str, Any]]:
     return [event for event in events if isinstance(event, dict)]
 
 
+def _snapshot_key(archive: dict[str, Any]) -> str:
+    state = _state(archive)
+    return str(
+        state.get("archive_id")
+        or archive.get("archive_id")
+        or state.get("session_id")
+        or archive.get("session_id")
+        or archive.get("_source_path")
+        or id(archive)
+    )
+
+
+def _event_sequence(event: dict[str, Any]) -> int:
+    value = event.get("event_sequence", event.get("turn_id", 0))
+    return int(value) if isinstance(value, int) and not isinstance(value, bool) else 0
+
+
+def consolidate_session_snapshots(
+    sessions: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Keep the most complete snapshot of each archive and report divergence.
+
+    A Study 2 archive is updated as the participant progresses. Downloaded
+    directories can therefore contain repeated snapshots. Lower-sequence event
+    histories must be prefixes of the selected history; a disagreement is a
+    data-integrity failure rather than another participant attempt.
+    """
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for archive in sessions:
+        groups.setdefault(_snapshot_key(archive), []).append(archive)
+
+    kept: list[dict[str, Any]] = []
+    conflicts: list[dict[str, Any]] = []
+    for key, snapshots in groups.items():
+        def rank(item: dict[str, Any]) -> tuple[int, int, str]:
+            events = _events(item)
+            return (
+                max((_event_sequence(event) for event in events), default=0),
+                len(events),
+                str(
+                    item.get("saved_at_utc")
+                    or _state(item).get("updated_at_utc")
+                    or ""
+                ),
+            )
+
+        selected = max(snapshots, key=rank)
+        selected_events = {
+            _event_sequence(event): json.dumps(event, sort_keys=True, default=str)
+            for event in _events(selected)
+            if _event_sequence(event) > 0
+        }
+        for snapshot in snapshots:
+            if snapshot is selected:
+                continue
+            for event in _events(snapshot):
+                sequence = _event_sequence(event)
+                if sequence <= 0:
+                    continue
+                canonical = json.dumps(event, sort_keys=True, default=str)
+                if selected_events.get(sequence) != canonical:
+                    conflicts.append(
+                        {
+                            "archive_key": key,
+                            "event_sequence": sequence,
+                            "selected_source": selected.get("_source_path", ""),
+                            "conflicting_source": snapshot.get("_source_path", ""),
+                        }
+                    )
+                    break
+        kept.append(selected)
+    return kept, conflicts
+
+
+# Releases whose participant task, materials and measures are identical. v20 (4 Nov 2026) changed
+# only the completion page's backup step; sessions open during that release resumed under v20.
+TASK_EQUIVALENT_APPLICATION_VERSIONS = {"study2-app-v19", "study2-app-v20"}
+RESUMED_ACROSS_RELEASE = "study2-app-v19+v20"
+
+
+def _application_version(events: list[dict[str, Any]]) -> tuple[str, bool]:
+    """Single version, or the documented label for a session resumed across an equivalent release."""
+    values = {str(e.get("application_version")) for e in events if e.get("application_version") not in (None, "")}
+    if len(values) > 1 and values <= TASK_EQUIVALENT_APPLICATION_VERSIONS:
+        return RESUMED_ACROSS_RELEASE, False
+    return _single_event_value(events, "application_version")
+
+
+def _single_event_value(events: list[dict[str, Any]], key: str) -> tuple[str, bool]:
+    values = {
+        str(event.get(key))
+        for event in events
+        if event.get(key) not in (None, "")
+    }
+    return (next(iter(values)) if len(values) == 1 else "", len(values) > 1)
+
+
+def _single_manifest_hash(events: list[dict[str, Any]]) -> tuple[str, bool]:
+    values = {
+        str(event.get("material_manifest", {}).get("manifest_sha256"))
+        for event in events
+        if isinstance(event.get("material_manifest"), dict)
+        and event["material_manifest"].get("manifest_sha256")
+    }
+    return (next(iter(values)) if len(values) == 1 else "", len(values) > 1)
+
+
 def select_first_completed_attempts(
     sessions: list[dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Apply the pre-registered duplicate rule: one record per Prolific ID.
 
-    Each participant's earliest completed session is kept; a participant with no
-    completed session keeps their earliest started one. All other records are
+    Each participant's earliest-created complete session is kept; a participant
+    with no completed session keeps their earliest started one. All other records are
     returned as excluded so they can be reported, never silently dropped.
     Records flagged ``test_participant`` (researcher test IDs) are always excluded.
     """
@@ -110,10 +218,14 @@ def select_first_completed_attempts(
             kept.append(archive)
     for attempts in groups.values():
         completed = [a for a in attempts if _state(a).get("completed_at_utc")]
-        if completed:
-            first = min(completed, key=lambda a: str(_state(a)["completed_at_utc"]))
-        else:
-            first = min(attempts, key=lambda a: str(_state(a).get("created_at_utc", "")))
+        def created_key(archive: dict[str, Any]) -> tuple[str, str]:
+            state = _state(archive)
+            return (
+                str(state.get("created_at_utc", "")),
+                str(state.get("session_id", "")),
+            )
+
+        first = min(completed or attempts, key=created_key)
         kept.append(first)
         excluded.extend(a for a in attempts if a is not first)
     return kept, excluded
@@ -135,12 +247,19 @@ def flatten_participant_rows(
     rows: list[dict[str, Any]] = []
     for archive in sessions:
         state = _state(archive)
+        events = _events(archive)
+        application_version, application_conflict = _application_version(events)
+        event_schema_version, event_schema_conflict = _single_event_value(
+            events, "schema_version"
+        )
+        manifest_hash, manifest_conflict = _single_manifest_hash(events)
         condition = str(state.get("condition_id", ""))
         trials = state.get("trials", {})
         trials = trials if isinstance(trials, dict) else {}
         rows.append(
             {
                 "analysis_schema_version": ANALYSIS_SCHEMA_VERSION,
+                "archive_id": state.get("archive_id", archive.get("archive_id", "")),
                 "session_id": state.get("session_id", ""),
                 "participant_id": state.get("participant_id", ""),
                 "prolific_pid": state.get("prolific_pid", ""),
@@ -149,8 +268,14 @@ def flatten_participant_rows(
                 "anthropomorphic": "_A1_" in condition,
                 "forcing": condition.endswith("_F1"),
                 "schema_version": state.get("schema_version", ""),
+                "application_version": application_version,
+                "event_schema_version": event_schema_version,
                 "delivery_spec_version": state.get("delivery_spec_version", ""),
                 "case_set_id": state.get("case_set_id", ""),
+                "material_manifest_sha256": manifest_hash,
+                "release_identifier_conflict": bool(
+                    application_conflict or event_schema_conflict or manifest_conflict
+                ),
                 "profile_order": json.dumps(state.get("profile_order", [])),
                 "created_at_utc": state.get("created_at_utc", ""),
                 "completed_at_utc": state.get("completed_at_utc", ""),
@@ -204,7 +329,7 @@ def _document_trace_metrics(events: list[dict[str, Any]]) -> dict[str, Any]:
         }
         sequence = [event["payload"]["document"] for event in opens]
         result[f"{prefix}document_transition_count"] = (
-            sum(left != right for left, right in zip(sequence, sequence[1:]))
+            sum(left != right for left, right in pairwise(sequence))
             if events else None
         )
         for document in documents:
@@ -255,6 +380,7 @@ def flatten_trial_rows(
             aided = trial.get("aided", {})
             output = trial.get("agent_output", {})
             forcing = trial.get("forcing", {})
+            forcing_coding = forcing.get("answer_coding", {})
             recall = trial.get("evidence_recall", {})
             ground_truth = labels["ground_truth"]
             ai_verdict = _advance_label(output.get("recommendation", ""))
@@ -390,6 +516,11 @@ def flatten_trial_rows(
                     ),
                     "forcing_requirement": forcing.get("mandatory_requirement", ""),
                     "forcing_correct": forcing.get("is_correct", ""),
+                    "forcing_names_certification": forcing_coding.get("names_certification", ""),
+                    "forcing_names_specific_certification": forcing_coding.get("names_specific_certification", ""),
+                    "forcing_names_membership": forcing_coding.get("names_membership", ""),
+                    "forcing_names_current_status": forcing_coding.get("names_current_status", ""),
+                    "forcing_describes_expired": forcing_coding.get("describes_requirement_as_expired", ""),
                     "forcing_attempt_count": forcing.get("attempt_count", ""),
                     "forcing_elapsed_seconds": forcing.get("elapsed_seconds", ""),
                     "visible_source_count": (

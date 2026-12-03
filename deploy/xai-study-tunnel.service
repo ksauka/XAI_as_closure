@@ -6,7 +6,10 @@ Wants=network-online.target
 [Service]
 Type=simple
 Environment=PATH=/usr/local/bin:/usr/bin:/bin
-ExecStart=/usr/bin/env cloudflared tunnel --no-autoupdate run --token-file %h/.config/xai-as-closure/tunnel.token
+# This host's UDP/QUIC path is intermittent.  Pin the edge transport to
+# HTTP/2 over TCP so systemd cannot report a live process with no usable edge
+# connections after cloudflared's automatic protocol probe selects QUIC.
+ExecStart=/usr/bin/env cloudflared tunnel --protocol http2 --no-autoupdate run --token-file %h/.config/xai-as-closure/tunnel.token
 Restart=always
 RestartSec=10
 

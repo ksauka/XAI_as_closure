@@ -1,0 +1,9 @@
+[Unit]
+Description=Check public Cloudflare routes for the XAI study tunnel
+After=network-online.target xai-study-tunnel.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/xai-as-closure/check_xai_tunnel.sh
+NoNewPrivileges=true

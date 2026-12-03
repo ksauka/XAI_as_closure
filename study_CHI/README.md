@@ -1,24 +1,19 @@
-# FAccT 2027 Study Materials
+# CHIWORK Study Materials
 
-This directory contains the current study materials for the FAccT 2027 paper; the folder name is retained for compatibility.
+This directory contains the study materials used by the CHIWORK manuscript; the folder name is retained for compatibility.
 
-## Canonical materials
+## Folder structure
 
-- `job_description.md`: locked AI Governance Lead role, recruitment timeline, and current certification-and-membership criteria.
-- `recruitment_policy.md`: locked screening policy and two-outcome decision rule.
-- `six_candidate_profiles.md`: human-readable six-profile trial set.
-- `six_profiles_case_set.json`: structured `v8` local-candidate implementation source for the six trials.
-- `STUDY1_VALIDATION_PROTOCOL.md`: expert stimulus-validation procedure and initial-batch history.
-- `STUDY1_FOCUSED_LAUNCH.md`: current two-profile candidate and release instructions. `STUDY1_ROUND2_LAUNCH.md` records the older six-profile assessment.
-- `STUDY1_FOCUSED_MATERIALS.json`: v8 shortened-document hashes and instrument v9 for the new local candidate. `STUDY1_ROUND2_MATERIALS.json` retains historical six-profile identity.
-- `STUDY2_CONDITIONS.md`: active 2 x 2 x 2 condition identifiers and invariants.
-- `STUDY2_ANALYSIS_PLAN.md`: frozen confirmatory estimands, outcome definitions, models, exclusions, and reporting rules.
-- `STUDY2_DEPLOYMENT_CHECKLIST.md`: pre-launch technical, privacy, linkage, pilot, and rollback checks for all eight applications.
-- `STUDY2_MATERIAL_FREEZE.json`: machine-checkable versions and hashes for the locked Study 2 stimuli and delivery implementation.
-- `APPLICATION_LOGGING_ARCHITECTURE.md`: Qualtrics linkage, app flow, and event schema.
-- `HAI_MIGRATION_MAP.md`: direct mapping from the working HAI implementation to the active Study 2 modules.
-- `HAI_STREAMLIT_COMPARISON.md`: screen-by-screen disposition of the historical HAI interface.
-- `../src/xai_as_closure/study2_delivery.py`: frozen LowA/HighA delivery specification.
+- `materials/current/`: the canonical job description, recruitment policy, readable profiles and structured six-profile case set used by both applications.
+- `manifests/study1/`: Study 1 material hashes, rounds and instrument identities.
+- `manifests/study2/`: the executable Study 2 material freeze and operational specification.
+- `docs/study1/`: Study 1 guide, validation protocol and validation results.
+- `docs/study2/`: Study 2 guide, conditions, questionnaire, evidence coding and frozen analysis plan.
+- `docs/operations/`: application linkage, logging and storage architecture.
+- `participant_information/`: participant-facing survey and launch blocks.
+- `materials_review/`: review drafts and versioned historical material sets.
+
+The frozen LowA/HighA delivery specification is `../src/xai_as_closure/study2_delivery.py`. Superseded migration and interface-comparison records are retained outside Git under `~/.local/share/xai-as-closure/repository_archive/2026-11-09/`.
 
 ## Application architecture
 
@@ -36,7 +31,7 @@ PYTHONPATH=src python -m xai_as_closure.release_audit
 The programme uses one Study 1 application and eight Study 2 applications:
 
 - The **Study 1 validation app** is one shared application for multiple experts.
-  The current focused candidate presents C-05 and C-06 in random order and records a locked independent judgement, mandatory-requirements judgement, confidence and brief evidence reason for each. Its final review contains Q7 with follow-ups and optional Q8. It never displays an AI recommendation. The same shared v8 shortened documents serve Study 2, whose six-profile case set is unchanged. Earlier six-profile and longer-document validation rounds remain separate. Duration must be measured in a human full-flow pilot; no automatic time limit is imposed. This candidate is not deployed.
+  The focused instrument presented C-05 and C-06 in random order and recorded a locked independent judgement, mandatory-requirements judgement, confidence and brief evidence reason for each. Its final review contained Q7 with follow-ups and optional Q8. It never displayed an AI recommendation. The same shared v8 shortened documents served Study 2, whose six-profile case set was unchanged. Earlier six-profile and longer-document validation rounds remain separate. No automatic time limit was imposed. The completed instrument is retained for audit and demonstration, not as a current recruitment route.
 - Each **Study 2 experimental app** is permanently locked to one
   between-subjects condition and delivers six randomized unaided-then-aided
   candidate trials. A Qualtrics `cond` parameter must match that app's condition.
@@ -63,18 +58,15 @@ Study 2's private event log contains the Prolific ID needed by the retained
 cleaning and merge pipeline.
 
 The Markdown and JSON materials above supersede unresolved or provisional design
-language in `Methodology_CHI2027_SUPERSEDED.docx`. The DOCX is retained only as
+language in `Methodology_CHI2027_SUPERSEDED.docx` (retained in the external recovery archive under `~/.local/share/xai-as-closure/repository_archive/2026-11-09/previous_repo_archive_2026-11-04/study_CHI/`). The DOCX is retained only as
 design history and must not be used as the implementation or manuscript source of
 truth.
 
-The duplicate material files formerly kept under
-`new experiment material 23_08_2026/` were removed to prevent drift. That
-directory retains the maintained `implementation_plan.md` and a pointer back to
-the canonical participant-facing documents in this directory.
+The duplicate material files formerly kept under `new experiment material 23_08_2026/` are retained only in the external recovery archive. They are not alternative participant-facing sources.
 
-The current manuscript source is `../docs/CHI2027/CHI_draft.tex`.
+The authoritative manuscript is in `../manuscript/`, with one set of Markdown/LaTeX section pairs, `main.tex`, the bibliography and figures. Supplementary materials are in `../supplementary_materials/`, and analysis reports are in `../analysis/study2/reports/`. Superseded drafting material is retained outside the repository.
 
 
-## Current FAccT analysis specification (22 October 2026)
+## Study 2 analysis record
 
-The active plan is [STUDY2_ANALYSIS_PLAN.md](STUDY2_ANALYSIS_PLAN.md): H1/H3 confirmatory with Holm adjustment, H2 interaction estimation, diagnostic disagreements only for reliance, and profile fixed effects. The sample ceiling is 400 analysable. Earlier H4–H6/N=312 passages are superseded. [STUDY2_OPERATIONAL_SPEC.json](STUDY2_OPERATIONAL_SPEC.json) records scoring, coding and timing status; [STUDY2_EVIDENCE_CODING.md](STUDY2_EVIDENCE_CODING.md) defines decisive evidence. Reproducible simulation and readiness tools are in [analysis/study2](../analysis/study2/README.md). Unset pilot and instrument fields are not evidence that launch gates have passed.
+The [analysis plan](docs/study2/STUDY2_ANALYSIS_PLAN.md) specifies the H1/H3 Holm family, H2 interaction estimation, diagnostic disagreements and profile fixed effects. The [operational specification](manifests/study2/STUDY2_OPERATIONAL_SPEC.json) records scoring and version details, while [evidence coding](docs/study2/STUDY2_EVIDENCE_CODING.md) defines decisive evidence. Reproducible analysis and historical planning files are under [analysis/study2](../analysis/study2/README.md).

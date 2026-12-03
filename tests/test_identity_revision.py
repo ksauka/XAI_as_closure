@@ -59,7 +59,7 @@ class IdentityRevisionTests(unittest.TestCase):
         self.assertEqual(study1_app.CaseRepository().path, study2_app.CaseRepository().path)
         self.assertEqual(study1_app.ROLE_PATH, study2_app.ROLE_PATH)
         self.assertEqual(study1_app.POLICY_PATH, study2_app.POLICY_PATH)
-        freeze = json.loads((PROJECT_ROOT / 'study_CHI/STUDY2_MATERIAL_FREEZE.json').read_text())
+        freeze = json.loads((PROJECT_ROOT / 'study_CHI/manifests/study2/STUDY2_MATERIAL_FREEZE.json').read_text())
         self.assertEqual(freeze['validation_status'], 'focused_validation_accepted_by_researcher_decision')
         self.assertIn('dual-expiry revision', freeze['validation_basis'])
         self.assertFalse(freeze['ready_for_confirmatory_recruitment'])

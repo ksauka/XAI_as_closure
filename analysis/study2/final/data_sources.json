@@ -1,0 +1,11 @@
+{
+  "session_store": "data/study2",
+  "qualtrics_exports": {
+    "1": ["qualtrics/study2/CHI study 2_November 30, 2026_05.00.csv"],
+    "2": ["qualtrics/study2/phase2/exports_2026-12-03/phase2_file1_2026-12-03_1605.csv",
+          "qualtrics/study2/phase2/exports_2026-12-03/phase2_file2_2026-12-03_1606.csv"]
+  },
+  "phase2_start_date": "2026-12-01",
+  "participant_key": "reconciliation/study2_participant_key.csv",
+  "output_dir": "data/processed/study2"
+}

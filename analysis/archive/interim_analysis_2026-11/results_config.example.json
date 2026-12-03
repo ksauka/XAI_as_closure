@@ -1,0 +1,24 @@
+{
+  "participant_csv": "../../outputs/study2/analysis_data/participants.csv",
+  "trial_csv": "../../outputs/study2/analysis_data/trials.csv",
+  "inclusion_csv": "../../outputs/study2/analysis_data/inclusion_roster.csv",
+  "output_dir": "../../outputs/study2/results",
+  "expected_versions": {
+    "analysis_schema_version": "study2-analysis-v3",
+    "state_schema_version": "study2-state-v10",
+    "event_schema_version": "study2-event-v12",
+    "application_version": "study2-app-v17",
+    "delivery_spec_version": "anthrokit-hiring-study2-v9",
+    "case_set_id": "ai_governance_lead_six_profiles_v8",
+    "material_manifest_sha256": "52eb2a9329fc0e746ad68b427fe18e32c4706a8106cc4849d390277e0ef149e9"
+  },
+  "model": {
+    "optimizer": "bobyqa",
+    "maxfun": 200000,
+    "nAGQ": 20,
+    "sensitivity_nAGQ": 40,
+    "prediction_nodes": 40,
+    "prediction_draws": 5000,
+    "seed": 20261104
+  }
+}

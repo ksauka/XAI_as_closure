@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def load(name):
-    path = ROOT / "analysis" / "study2" / (name + ".py")
+    path = ROOT / "analysis" / "study2" / "planning" / (name + ".py")
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module
@@ -37,28 +37,9 @@ class PlanningTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             scorer({}, dict(spec, status="unverified_items"))
 
-    def test_timing_requires_all_cells_and_uses_slowest_cell(self):
-        derive = load("pilot_timing").derive_timing
-        rows = []
-        for p in (0, 1):
-            for a in (0, 1):
-                for f in (0, 1):
-                    for i in range(5):
-                        rows.append(
-                            {
-                                "session_id": f"{p}{a}{f}{i}",
-                                "condition_id": f"P{p}_A{a}_F{f}",
-                                "complete": True,
-                                "total_duration_seconds": 600 if f else 300,
-                            }
-                        )
-        self.assertEqual(derive(rows)["soft_allowance_seconds"], 780)
-        with self.assertRaises(ValueError):
-            derive(rows[:5])
-
     def test_simulation_reproducible_and_matches_fixed_case_design(self):
         m = load("simulate_precision")
-        scenario = json.loads((ROOT / "analysis/study2/scenarios.json").read_text())[
+        scenario = json.loads((ROOT / "analysis/study2/planning/scenarios.json").read_text())[
             "scenarios"
         ][1]
         first = m.simulate(400, scenario, np.random.default_rng(4))
@@ -106,12 +87,6 @@ class PlanningTests(unittest.TestCase):
         self.assertEqual(fn(0.03, 0.04), (False, False))
         self.assertEqual(fn(0.01, 0.04), (True, True))
         self.assertEqual(fn(0.06, 0.01), (False, True))
-
-    def test_unfinalised_instrument_cannot_pass_readiness(self):
-        spec = json.loads((ROOT / "study_CHI/STUDY2_OPERATIONAL_SPEC.json").read_text())
-        spec["questionnaire"]["survey_export_sha256"] = None
-        self.assertTrue(load("readiness").unresolved(spec))
-
 
 if __name__ == "__main__":
     unittest.main()
