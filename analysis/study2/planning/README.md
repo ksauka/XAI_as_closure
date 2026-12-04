@@ -1,8 +1,12 @@
 # Study 2 precision planning and frozen scoring rules
 
-The interim results workflow (November 2026) is archived in `analysis/archive/interim_analysis_2026-11/`; its `run_results_analysis.R` implemented the primary mixed model, the H1/H3 Holm family, the H2 directional estimate and simple contrasts, direction-specific decompositions, final accuracy and numerical sensitivity checks. Participant data and generated results remain under ignored `outputs/` paths.
+The interim-results workflow and its narrative reports remain in the private
+research archive. Participant data and generated results remain under ignored
+`outputs/` paths.
 
-The prospective specification is preserved in `study_CHI/docs/study2/STUDY2_ANALYSIS_PLAN.md` (study2-analysis-v3). Its status note distinguishes the frozen plan from the realised study. Participant-facing materials and the 2 × 2 × 2 design are unchanged.
+The prospective specification is maintained in the private research workspace.
+Participant-facing materials and the 2 × 2 × 2 design are represented by the
+executable manifests and condition modules in this repository.
 
 ## Run
 
@@ -29,7 +33,9 @@ Use the v2 session_flatten exporter. appropriate_reliance is nullable: initial-a
 
 scale_scoring.py accepts only frozen scale specifications with item IDs, ranges and reverse keys. It uses the mean with at least 80% item completion. It does not manufacture missing items or assume response anchors. No post hoc alpha-driven deletion is allowed.
 
-Evidence coding follows `study_CHI/docs/study2/STUDY2_EVIDENCE_CODING.md`. Subset sampling is stratified by candidate, uses seed 20261022, and hides treatment and decisions. Codes require human interpretation; no automatic correct-keyword rule replaces the manual.
+Evidence-coding notes and questionnaire mappings remain private. The public
+analysis code accepts de-identified derived inputs and does not expose
+participant-level comments.
 
 ## Status
 
@@ -37,7 +43,8 @@ The observed-results workflow is current. The simulation sections below are reta
 
 Create the blind independent-coding sheet with `python analysis/study2/coding_subset.py trial_export.csv --output blind_subset.csv`. Only pseudonymous response ID, reference, text and blank coding fields are retained. Preserve the secure original export for linkage; never distribute treatment/outcome columns to coders.
 
-The administered questionnaire and export mapping are recorded in [STUDY2_QUESTIONNAIRE.md](../../study_CHI/docs/study2/STUDY2_QUESTIONNAIRE.md) and `analysis/build_tables.py`.
+The administered questionnaire and export mapping are retained in the private
+research workspace.
 
 
 ## Completed N=160, 192 and 200 comparison (3 November 2026)

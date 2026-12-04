@@ -7,10 +7,8 @@ This directory contains the study materials used by the CHIWORK manuscript; the 
 - `materials/current/`: the canonical job description, recruitment policy, readable profiles and structured six-profile case set used by both applications.
 - `manifests/study1/`: Study 1 material hashes, rounds and instrument identities.
 - `manifests/study2/`: the executable Study 2 material freeze and operational specification.
-- `docs/study1/`: Study 1 guide, validation protocol and validation results.
-- `docs/study2/`: Study 2 guide, conditions, questionnaire, evidence coding and frozen analysis plan.
-- `docs/operations/`: application linkage, logging and storage architecture.
-- `participant_information/`: participant-facing survey and launch blocks.
+- `docs/` and `participant_information/`: private protocol and survey files,
+  excluded from the public reimplementation repository.
 - `materials_review/`: review drafts and versioned historical material sets.
 
 The frozen LowA/HighA delivery specification is `../src/xai_as_closure/study2_delivery.py`. Superseded migration and interface-comparison records are retained outside Git under `~/.local/share/xai-as-closure/repository_archive/2026-11-09/`.
@@ -64,9 +62,17 @@ truth.
 
 The duplicate material files formerly kept under `new experiment material 23_08_2026/` are retained only in the external recovery archive. They are not alternative participant-facing sources.
 
-The authoritative manuscript is in `../manuscript/`, with one set of Markdown/LaTeX section pairs, `main.tex`, the bibliography and figures. Supplementary materials are in `../supplementary_materials/`, and analysis reports are in `../analysis/study2/reports/`. Superseded drafting material is retained outside the repository.
+The authoritative manuscript is kept in the private local `../manuscript/`
+directory and is intentionally excluded from the reimplementation repository.
+Supplementary materials are likewise private under
+`../supplementary_materials/`. The public repository retains the executable
+study materials and application code; unpublished argument, manuscript and
+supplement prose are not distributed here.
 
 
 ## Study 2 analysis record
 
-The [analysis plan](docs/study2/STUDY2_ANALYSIS_PLAN.md) specifies the H1/H3 Holm family, H2 interaction estimation, diagnostic disagreements and profile fixed effects. The [operational specification](manifests/study2/STUDY2_OPERATIONAL_SPEC.json) records scoring and version details, while [evidence coding](docs/study2/STUDY2_EVIDENCE_CODING.md) defines decisive evidence. Reproducible analysis and historical planning files are under [analysis/study2](../analysis/study2/README.md).
+The [operational specification](manifests/study2/STUDY2_OPERATIONAL_SPEC.json)
+records scoring and version details. Reproducible analysis scripts are under
+[analysis/study2](../analysis/study2/README.md); private protocols and results
+are intentionally omitted.

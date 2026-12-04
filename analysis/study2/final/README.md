@@ -1,6 +1,11 @@
 # Study 2 final analysis
 
-Specification: `FaccT2027/audit/STUDY2_FINAL_ANALYSIS_SPECIFICATION_2026-12-02.md` (OneDrive). Decisions taken while implementing it, all before the real-data run, are in [ANALYSIS_CHANGE_LOG.md](ANALYSIS_CHANGE_LOG.md).
+This directory contains the reproducible analysis scripts. Private narrative
+specifications, change logs and result reports are kept outside the public
+repository.
+
+The local output inventory is generated and checked by `results_catalog.py` when
+the private analysis workspace is available.
 
 ## Pipeline
 
@@ -8,16 +13,52 @@ Specification: `FaccT2027/audit/STUDY2_FINAL_ANALYSIS_SPECIFICATION_2026-12-02.m
 |---|---|---|
 | 1 | `prepare_data.py` | de-identified data in `data/processed/study2/` |
 | 2 | `derive.py` | `data/processed/study2/derived/`: scale scores, population flags, evidence and forcing flags, reason codes |
-| 3 | `models.R` | `<out>/models/`: H1-H5 models, sensitivities, robustness, exploratory models incl. 6.11 scale models, omega and scale correlations |
-| 4 | `describe.py` | `<out>/descriptives/`: flow, demographics, section 5 tables, exploratory descriptives; blind hand-coding sample beside the data |
+| 3 | `models.R` | `<out>/models/`: pooled H1-H5 models, sensitivities, quadrature diagnostics, standardised marginal H2 probabilities, exploratory models incl. 6.11 scale models, omega and scale correlations |
+| 4 | `describe.py` | `<out>/descriptives/`: flow, demographics, profile and condition accuracy, condition-level switching/document-use tables, covariate/outcome associations, session timing, event-log summaries, section 5 tables, and automated exploratory text descriptives; participant-level comment text remains beside the private data |
 
 `run_final.sh DATA_DIR OUT_DIR` runs steps 2 to 4. Test it on synthetic data (`make_synthetic.py`, or `tests/test_study2_final_pipeline.py`). The real run happens once, after the scripts are committed:
 
 ```bash
-bash analysis/study2/final/run_final.sh data/processed/study2 analysis/study2/reports/final
+bash analysis/study2/final/run_final.sh data/processed/study2 outputs/study2/final
 ```
 
-`reports/final/` receives aggregate tables only; participant-level files stay in `data/processed/study2/`, which Git ignores.
+`outputs/study2/final/` receives aggregate tables only; participant-level files stay in `data/processed/study2/`, which Git ignores. The descriptive output
+`hypothesis_descriptives.csv` reports the raw success counts and percentages
+for H1, H2, H3, H5a, H5b and H5c alongside the adjusted mixed-model estimates.
+It is a presentation table, not a second set of hypothesis tests. The six
+`H*_descriptives.csv` files and `hypothesis_descriptives_by_condition.csv`
+cross the same outcomes by primary, sensitivity-A and sensitivity-B population
+and by all eight experimental conditions.
+
+The final-comment corpus outputs (`final_comment_profiles.csv` and
+`final_comment_decision_matrix.csv`) are aggregate, post-run exploratory text
+descriptives crossed by population, condition, diagnostic disagreement, final
+decision, agent uptake and final-decision correctness. The disagreement rows
+are the relevant rows for agent-induced changes; agreement rows show decisions
+that already matched the AI. Optional content-word and bigram diagnostics are in
+`final_comment_terms.csv` and `final_comment_bigrams.csv`; they are not
+substantive outcomes. None of these outputs expose raw comments. The fixed
+term-list flags are automated linguistic indicators only: they do not establish
+semantic evidence recognition, and no human coding or Cohen's kappa analysis is
+part of the current analysis.
+
+The R step requires `lme4`, `reformulas` (used to remove random-effect bars
+when constructing fixed-effect prediction matrices), and `jsonlite`.
+
+The primary logistic mixed model is the frozen pooled model
+`appropriate_reliance ~ E + A + F + E:A + position_c + profile + (1 | pid)`
+on diagnostic disagreement trials. `models.R` records input, complete and
+dropped row counts for every fit, the optimiser and convergence diagnostics,
+and retains singular random-intercept fits with an explicit flag. For H2 it
+also writes probability-scale estimates (with delta-method 95% intervals)
+standardised over the empirical diagnostic-trial covariates and marginalised
+over the fitted participant random-intercept distribution:
+`h2_marginal_probabilities.csv`,
+`h2_marginal_contrasts.csv`, and the full eight-cell
+`primary_marginal_probabilities.csv`. The same probability-scale output for
+the two directional reliance models is in
+`directional_marginal_probabilities.csv`.
+The 40-node numerical check is also available as `quadrature_check.csv`.
 
 ## 1. Data preparation
 
@@ -57,4 +98,6 @@ Test sessions are removed and each Prolific ID keeps its earliest completed sess
 - `trust_propensity`: 1 = Extremely unlikely to 7 = Extremely likely.
 - `llm_frequency`: 1 = Never, 2 = less than once a month, 3 = a few times a month, 4 = about once a week, 5 = several times a week, 6 = daily.
 - `age_range`, `gender`, `education`, `employment`: Qualtrics labels.
-- Item wording was checked to be identical across phases. Export columns map to the questionnaire IDs in `study_CHI/docs/study2/STUDY2_QUESTIONNAIRE.md` (`trust_1-6` are TRUST_2, 3, 6, 8, 7 and 9 there, in export order; `ant_3` is ANT_4). Scale scores are computed in the analysis step with `../planning/scale_scoring.py` (mean, at least 80% of items answered).
+- Item wording and scale mappings are maintained in the private analysis
+  workspace. Scale scores are computed in the analysis step with
+  `../planning/scale_scoring.py` (mean, at least 80% of items answered).

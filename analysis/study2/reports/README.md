@@ -1,3 +1,6 @@
-# Analysis reports
+# Private analysis reports
 
-Exploratory behavioural-log analyses, model comparisons and simulations are collected here. Analysis code remains in ../../analysis/study2/.
+This directory is retained locally for narrative results, model comparisons and
+research planning. Reports are intentionally excluded from the public
+reimplementation repository. Executable analysis scripts remain under
+`../final/`, `../monitoring/` and `../planning/`.

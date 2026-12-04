@@ -26,4 +26,8 @@ the app rejects a mismatch.
 
 Start all eight isolated condition previews with `python tools/local_study2.py`. Preview sessions use synthetic identifiers, remain local and never write to remote storage. The earlier combined review hub was removed because it depended on the retired pre-launch readiness checker.
 
-The `study1_validation_v2.py` instrument runs focused C-05/C-06 revalidation on shared v8 materials (Build 2026-11-03.8). It contains no participant timer, build caption or repeat button; resume remains. The old six-profile round has no entry point, but its code remains for historical records. Study 2 retains all six profiles. See `study_CHI/docs/study1/STUDY1_VALIDATION_PROTOCOL.md`.
+The `study1_validation_v2.py` instrument runs focused C-05/C-06 revalidation
+on shared v8 materials (Build 2026-11-03.8). It contains no participant timer,
+build caption or repeat button; resume remains. The old six-profile round has no
+entry point, but its code remains for historical records. Study 2 retains all
+six profiles. Detailed validation protocols remain private.

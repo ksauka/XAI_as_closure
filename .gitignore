@@ -5,6 +5,9 @@
 *.swp
 *~
 *.bkp
+*.tmp
+*.temp
+*.bak
 
 # Secrets and local environments
 .env
@@ -19,6 +22,10 @@ venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
 .ipynb_checkpoints/
 
 # R local state and generated simulation checkpoints
@@ -40,6 +47,7 @@ analysis/study2/budget_2026-11-03/**/progress.json
 *.run.xml
 *.synctex.gz
 *.toc
+*.Rout
 
 # Participant-level and analysis data stay outside the code repository.
 **/data/raw/**
@@ -51,6 +59,14 @@ analysis/study2/budget_2026-11-03/**/progress.json
 # Generated outputs may contain participant-level or derived data.
 outputs/*
 !outputs/.gitkeep
+
+# Final analysis tables, readable exports, result galleries and programme PDFs
+# are generated from source scripts and belong under the ignored outputs tree.
+analysis/study2/reports/final/
+analysis/study2/reports/final_readable/
+analysis/study2/reports/programme/
+analysis/study2/figures/gallery/
+analysis/study2/aies/reports/
 
 # Private Study 2 survey exports are stored under
 # ~/.local/share/xai-as-closure/qualtrics/study2/, never beside analysis code.
@@ -74,3 +90,48 @@ study_CHI/*.docx
 # Qualtrics exports saved by mistake inside the repo
 study_CHI/*.csv
 v2file*.csv
+
+# Local document and export policy. Canonical files already tracked in Git are
+# preserved, but new working documents and exports are ignored by default.
+# README files are the only document files intentionally allowed through this
+# broad local-workspace rule.
+*.tex
+*.txt
+*.md
+*.pdf
+*.docx
+*.xlsx
+*.xls
+*.ods
+*.csv
+!README
+!README.*
+!**/README
+!**/README.*
+
+# Unpublished manuscript and supplement remain local until publication.
+manuscript/
+supplementary_materials/
+engineering_handbook/
+PROJECT_FILE_GUIDE.md
+AGENTS.md
+
+# Private research notes, historical audits and survey/deployment exports.
+analysis/archive/
+analysis/study2/reports/
+audit/
+study_CHI/docs/
+study_CHI/participant_information/
+docs/
+!docs/incoming/
+!docs/incoming/README.md
+tests/test_study2_results_pipeline.py
+
+# Un-anonymised participant data must remain outside version control.
+data/
+**/data/
+**/participant_data/
+**/session_data/
+**/interaction_logs/
+**/*qualtrics*export*
+**/*prolific*export*

@@ -1,163 +1,166 @@
 # XAI as Closure
 
-Research software for studying how explanation presence, anthropomorphic delivery, and
-cognitive forcing affect verification and reliance on AI-assisted candidate
-screening.
+Research software and analysis records for studying how AI explanations shape
+verification and reliance in candidate screening.
 
-The repository contains two linked applications:
+The project has two linked studies:
 
-- **Study 1 — expert validation:** one shared application in which domain
-  experts assess C-05 and C-06 without AI assistance in the current focused version. Earlier six-profile rounds are archived separately.
-- **Study 2 — AI-assisted screening:** eight condition-locked applications in
-  an explanation × anthropomorphism × cognitive-forcing design. Each participant
-  evaluates the same six profiles in randomized order.
+- **Study 1: expert stimulus validation.** One shared application presents the
+  recruitment materials and six candidate profiles without an AI recommendation.
+  Experts record the screening decision, mandatory-criterion judgement,
+  confidence, decisive information, ambiguity and realism. Qualtrics is used
+  only for consent, linkage, closing information and debrief.
+- **Study 2: AI-assisted screening experiment.** Eight condition-locked
+  applications implement the between-subjects explanation × anthropomorphic
+  delivery × cognitive-forcing design. Each participant screens six randomized
+  profiles, first unaided and then with the assigned AI assessment.
 
-All profiles, recommendations, and participant-facing response cards are fixed
-research stimuli. The Study 2 agent uses a bounded evidence-store → plan →
-retrieve → evaluate → recommend → render workflow and does not use live model
-generation to rewrite experimental content.
+The participant-facing recommendations, source documents, condition mappings and
+case ground truth are frozen research stimuli. The bounded agent retrieves from
+the supplied documents and renders the registered recommendation cards; it does
+not use live generation to rewrite experimental content.
 
-For a guide to the manuscript, HAI poster, study data and historical files, see [PROJECT_FILE_GUIDE.md](PROJECT_FILE_GUIDE.md).
+## Read first
 
-## Repository structure
+| Document | Purpose |
+|---|---|
+| [study materials README](study_CHI/README.md) | Materials, manifests, study protocols and application architecture |
+| `analysis/study2/` | Reimplementation analysis scripts; private narrative reports remain local |
+| `study_CHI/manifests/` | Executable material and operational contracts needed for the applications |
+| `docs/` deployment notes | Private local deployment details; not distributed in the public repository |
+| `manuscript/` and `supplementary_materials/` | Private local writing files; intentionally excluded until publication |
+| `engineering_handbook/` | Private local engineering tutorial; intentionally excluded from the public repository |
 
-```text
-apps/                  Streamlit entry points for Study 1 and Study 2
-src/xai_as_closure/    Application, agent, condition, logging, and analysis code
-study_CHI/             Job, policy, candidate, protocol, and condition materials
-docs/                  Research brief, manuscript, and bibliography
-tests/                 Unit and regression tests
-requirements.txt       Runtime Python dependencies
-```
+## Repository layout
 
-## Requirements
+| Path | Role | Version-control rule |
+|---|---|---|
+| `apps/` | Streamlit launchers: one Study 1 route and eight Study 2 conditions | Source; keep condition keys stable |
+| `src/xai_as_closure/` | Shared application, agent, evidence, state, logging and storage code | Source |
+| `study_CHI/materials/current/` | Canonical job description, policy and six-profile case set | Source of truth |
+| `study_CHI/manifests/` | Material freezes and operational specifications | Versioned research record |
+| `study_CHI/docs/` | Private protocols, questionnaires and operations notes | Ignored from the public repository |
+| `analysis/` | Reimplementation analysis scripts; private reports and historical methods remain local | Source code only |
+| `manuscript/` | Private LaTeX manuscript, bibliography, figures and archive | Ignored until publication |
+| `supplementary_materials/` | Private supplementary LaTeX and content source | Ignored until publication |
+| `tests/` | Application, material, logging and analysis regression tests | Source |
+| `deploy/` | Cloudflare, systemd and release configuration | Source; change only deliberately |
+| `docs/` | Private hosting and reviewer-deployment documentation | Ignored from the public repository |
+| `engineering_handbook/` | Private LaTeX engineering tutorial | Ignored from the public repository |
+| `outputs/` | Generated tables, figures, PDFs and run artefacts | Ignored; reproducible from source |
+| `data/` | Local processed or private research data | Ignored; never commit participant records |
 
-- Python 3.11
-- Runtime dependencies in `requirements.txt`; test tools in `requirements-dev.txt`
+Historical material stays in explicitly named `archive/` directories or in the
+private local repository archive. The manuscript,
+supplement and engineering handbook remain local until publication or an
+explicit release decision.
 
-## Installation
+## Document and data ignore policy
 
-From the repository root:
+The repository ignores new document and export files by default: LaTeX, text,
+Markdown, PDF, Word, spreadsheet and CSV files, as well as local data folders.
+README files remain allowed through the rule. Canonical documents that are
+already tracked remain available and are not removed by `.gitignore`; a new
+canonical document must be reviewed and added explicitly with `git add -f`.
+Never force-add un-anonymized participant data, survey exports, session logs or
+credentials.
+
+## Requirements and installation
+
+Python 3.11 is the supported runtime. R is required for the final mixed-model
+pipeline, and LaTeX is required to build the manuscript and handbook.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate  # Windows PowerShell: .venv\Scripts\Activate.ps1
+python3.11 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
-```
-
-For tests and analysis checks in the same environment:
-
-```bash
 python -m pip install -r requirements-dev.txt
 ```
 
-## Configuration
-
-Copy the example configuration before running locally:
+For local configuration, copy the examples and keep the resulting files private:
 
 ```bash
 cp .env.example .env
 cp .streamlit/secrets.toml.example .streamlit/secrets.toml
 ```
 
-Prolific routes use `PROLIFIC_PID` (with `pid` as a legacy fallback) and the
-encoded Qualtrics `return` URL. Study 1 version 2 also accepts a researcher-issued
-`participant_code` for independently recruited experts, including manual entry
-on its welcome page. These codes use a separate linkage namespace. Study 2 additionally uses `cond`, which must
-match the condition-locked application.
+Never commit `.env`, `.streamlit/secrets.toml`, Prolific identifiers, Qualtrics
+exports, session logs, tokens or private GitHub credentials.
 
-For local or self-hosted deployment, `STUDY1_DATA_ROOT` and `STUDY2_DATA_ROOT`
-can point to protected storage. The participant applications are self-hosted on
-fixed local ports and published through the Cloudflare named tunnel described in
-[`docs/CLOUDFLARE_HOSTING.md`](docs/CLOUDFLARE_HOSTING.md). Configure
-`GITHUB_REPO` and `GITHUB_TOKEN` only where the private GitHub backup is enabled;
-these settings are independent of the public Cloudflare hostnames. A
-Study 1 launch checks for an existing checkpoint before starting, saves quietly during the task and waits for a confirmed final save at completion. Study 2 retains its private-storage launch check.
+## Run the applications
 
-Never commit `.env`, `.streamlit/secrets.toml`, participant data, or raw logs.
-
-## Running the applications
-
-Study 1 revised-material expert assessment (version 2, retained for inspection):
+Study 1's focused validation instrument:
 
 ```bash
 streamlit run apps/study1_validation_v2.py
 ```
 
-The completed instrument can be inspected locally or through its reviewer demonstration; it is not a current recruitment route. The previous
-`apps/study1_validation.py` entry point is retained for the earlier instrument.
-The focused version uses shared v8 trimmed reference documents, instrument v9 and separate `round2_focused_trimmed` records. It presents two profiles, with Q7 and optional Q8 as the final review. Study 2 uses all six profiles. Historical v7/v6 materials and records remain separate. See the [validation protocol](study_CHI/docs/study1/STUDY1_VALIDATION_PROTOCOL.md) and [Cloudflare hosting guide](docs/CLOUDFLARE_HOSTING.md). Superseded launch and trim checklists are retained in the external recovery archive under `~/.local/share/xai-as-closure/repository_archive/2026-11-09/`.
-
-For an isolated local rehearsal with synthetic records and no remote writes:
-
-```bash
-python tools/local_study1_round2.py
-```
-
-The default preview address is http://localhost:8509/.
-
-Example Study 2 condition:
+Study 2 condition example:
 
 ```bash
 streamlit run apps/study2_01_lowP_lowA_noF.py
 ```
 
-See `apps/README.md` for all eight Study 2 entry points and condition IDs.
-
-## Data and logging
-
-- Study 1 stores linked validation sessions. Round-2 private checkpoints
-  retain the Prolific platform identifier for the survey merge; event logs use
-  the linkage hash. Keep these records in restricted research storage.
-- Study 2 writes one local JSONL event stream per session and can mirror the
-  complete session to a private GitHub repository after each completed trial.
-- Study 2 logs retain the Prolific ID required by the existing Qualtrics merge
-  pipeline and must therefore remain in restricted research storage.
-- Raw data directories and credentials are excluded from version control.
-
-The extraction utilities in `src/xai_as_closure/session_flatten.py` produce
-participant-, trial-, and event-level records for analysis.
-
-## Testing
-
-Run the complete test suite from the repository root:
+All eight condition launchers and their stable condition IDs are listed in
+[apps/README.md](apps/README.md). Local rehearsal tools use synthetic IDs and
+do not write participant data:
 
 ```bash
-PYTHONPATH=src python -m unittest discover -s tests -v
+python tools/local_study1_round2.py
+python tools/local_study2.py
 ```
 
-Run static checks with:
+The deployed applications use private local service and tunnel configuration.
+Do not publish deployment tokens, hostnames, or live-collection settings.
+
+## Test and audit
+
+Run the application and material regression suite:
 
 ```bash
-python -m ruff check src tests apps
-python -m ruff format --check src tests apps
+PYTHONPATH=src python -m pytest -q
+python -m ruff check analysis/study2/final/results_catalog.py tests/test_study2_final_pipeline.py
+python -m ruff format --check analysis/study2/final/results_catalog.py tests/test_study2_final_pipeline.py
 ```
 
-Before rebuilding or redeploying a Study 2 application, run the frozen-instrument audit:
+The repository-wide Ruff command is still useful as a legacy-code audit:
+`python -m ruff check src tests apps analysis/study2/final`. It currently
+reports pre-existing style findings in older application and test modules; the
+cleanup does not silently present that debt as resolved or reformat unrelated
+research code.
+
+Before a Study 2 release, verify the frozen material and condition contract:
 
 ```bash
 PYTHONPATH=src python -m xai_as_closure.release_audit
 ```
 
-The audit fails if a frozen material, recommendation, condition mapping,
-explanation boundary, delivery register, or version identifier has drifted.
+## Analysis and results
 
-## Documentation
+The final Study 2 pipeline reads private exports, writes de-identified derived
+data under ignored `data/processed/study2/`, and writes generated outputs under
+ignored `outputs/study2/final/`:
 
-- `analysis/study3/STUDY3_PLAN.md` — prospective follow-up plan
-- `study_CHI/docs/study1/STUDY1_VALIDATION_PROTOCOL.md` — expert-validation procedure
-- `study_CHI/docs/study2/STUDY2_CONDITIONS.md` — condition definitions and invariants
-- `study_CHI/docs/study2/STUDY2_ANALYSIS_PLAN.md` — confirmatory outcomes, models, and exclusions
-- `study_CHI/manifests/study2/STUDY2_MATERIAL_FREEZE.json` — executable material/version freeze
-- `study_CHI/docs/operations/APPLICATION_LOGGING_ARCHITECTURE.md` — linkage, logging, and storage
-- `~/.local/share/xai-as-closure/repository_archive/2026-11-09/previous_repo_archive_2026-11-04/study_CHI/HAI_MIGRATION_MAP.md` (external archive) — mapping from the former HAI implementation
+```bash
+PYTHONPATH=src RSCRIPT=/home/suvh/miniconda3/envs/xai-r/bin/Rscript \
+  bash analysis/study2/final/run_final.sh \
+  data/processed/study2 outputs/study2/final
+```
 
-## Responsible use
+The private results catalogue and narrative reports are not distributed in this
+repository. Generated aggregate outputs remain in the ignored `outputs/` tree.
+Automated final-comment indicators are not semantic evidence coding; no human
+coding or Cohen's kappa analysis is part of the current public pipeline.
 
-This is a research instrument built with fictional hiring materials. It must
-not be used to make real employment, screening, promotion, or hiring decisions.
+## Private writing files
 
+The manuscript, supplementary materials and engineering handbook are retained
+locally but are intentionally excluded from this public reimplementation
+repository. They can be released separately after publication.
 
-## Current Study 2 analysis
+## Research and privacy boundary
 
-The [analysis plan](study_CHI/docs/study2/STUDY2_ANALYSIS_PLAN.md) specifies diagnostic reliance, the H1/H3 testing family and H2 estimation. [Analysis tools](analysis/study2/README.md) prepare the private exports and reproduce the models. The [operational specification](study_CHI/manifests/study2/STUDY2_OPERATIONAL_SPEC.json) records the implemented versions and scoring rules.
+This repository contains a fictional hiring scenario and research software. It
+must not be used to make real employment, promotion or hiring decisions.
+Participant data and linkage keys remain in restricted local or private storage.
+The public deployment is an application surface, not a public data store.

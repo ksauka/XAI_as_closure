@@ -180,7 +180,7 @@
     ],
     "denominator": 10,
     "smoothing": "(count+.5)/11, used only as a finite sensitivity anchor",
-    "source_audit": "audit/study1_round2_2026-11-03/descriptive_results.json in the manuscript workspace",
+    "source_audit": "private local Study 1 validation record",
     "caution": "v7 now has an additional C-05 membership-currency failure. Focused v7 expert data and the separate Study 2 technical pilot are still pending."
   },
   "extension_note": "Author requested N=240 on 3 November 2026. All 21 original/additional scenarios retained across the two files; all effects and nuisance parameters unchanged. Main N excludes the separate 40-person technical pilot."

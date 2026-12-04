@@ -35,7 +35,7 @@
       0.6764705882352942
     ],
     "smoothing": "(opportunity count + 0.5)/(16 + 1); finite planning anchor, not a known Study 2 rate",
-    "source": "study_CHI/docs/study1/STUDY1_VALIDATION_RESULTS.md; initial, pre-revision expert batches",
+    "source": "private local Study 1 validation record; initial, pre-revision expert batches",
     "population_and_material_warning": "Different validation sample and pre-v6 governing rules; revised expert data and a separate technical pilot remain necessary."
   },
   "pairing": "Generate a balanced N=200 panel, then retain the first 20/24/25 participants in each shuffled cell for N=160/192/200. Common random numbers across N; no optional stopping.",
